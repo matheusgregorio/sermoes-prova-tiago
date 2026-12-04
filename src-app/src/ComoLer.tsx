@@ -23,16 +23,29 @@ export function ComoLer({ aberto, fechar }: { aberto: boolean; fechar: () => voi
     if (!aberto) return;
     antes.current = document.activeElement;
     botao.current?.focus();
+    // trava a rolagem da página por baixo (compensa a largura da barra de rolagem)
+    const b = document.body;
+    const barra = window.innerWidth - document.documentElement.clientWidth;
+    const prev = { overflow: b.style.overflow, paddingRight: b.style.paddingRight };
+    b.style.overflow = 'hidden';
+    if (barra > 0) b.style.paddingRight = `${barra}px`;
     const tecla = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
         e.stopPropagation();
+        e.preventDefault();
         fechar();
+      } else if (e.key === 'Tab') {
+        // o único elemento focável é "Fechar": o foco fica preso na camada
+        e.preventDefault();
+        botao.current?.focus();
       }
     };
     window.addEventListener('keydown', tecla, true);
     return () => {
       window.removeEventListener('keydown', tecla, true);
-      (antes.current as HTMLElement | null)?.focus?.();
+      b.style.overflow = prev.overflow;
+      b.style.paddingRight = prev.paddingRight;
+      (antes.current as HTMLElement | null)?.focus?.({ preventScroll: true });
     };
   }, [aberto, fechar]);
 

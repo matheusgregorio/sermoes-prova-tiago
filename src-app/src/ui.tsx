@@ -1,4 +1,4 @@
-import { Fragment, ReactNode, useEffect, useState } from 'react';
+import { Fragment, ReactNode, useEffect, useRef } from 'react';
 import { animate, motion, useReducedMotion } from 'framer-motion';
 
 export const EASE = [0.22, 1, 0.36, 1] as const;
@@ -10,19 +10,48 @@ export function useT() {
     reduce ? { duration: 0 } : { duration, delay, ease: EASE };
 }
 
-/** Número que conta de 0 até o valor (sem contagem em reduced-motion). */
-export function useCount(to: number, duration = 0.6, delay = 0) {
+/**
+ * Número que conta de 0 até o valor. Escreve direto no DOM a cada quadro (sem setState),
+ * então a contagem não re-renderiza a árvore React. Sem contagem em reduced-motion.
+ */
+export function Contador({
+  to,
+  fmt,
+  duration = 0.6,
+  delay = 0,
+}: {
+  to: number;
+  fmt: (n: number) => string;
+  duration?: number;
+  delay?: number;
+}) {
   const reduce = useReducedMotion();
-  const [v, setV] = useState(reduce ? to : 0);
+  const ref = useRef<HTMLSpanElement>(null);
+  const fmtRef = useRef(fmt);
+  fmtRef.current = fmt;
   useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const f = fmtRef.current;
     if (reduce) {
-      setV(to);
+      el.textContent = f(to);
       return;
     }
-    const c = animate(0, to, { duration, delay, ease: EASE, onUpdate: setV });
+    el.textContent = f(0);
+    const c = animate(0, to, {
+      duration,
+      delay,
+      ease: EASE,
+      onUpdate: (v) => {
+        el.textContent = f(v);
+      },
+      onComplete: () => {
+        el.textContent = f(to);
+      },
+    });
     return () => c.stop();
   }, [to, reduce, duration, delay]);
-  return v;
+  return <span ref={ref}>{fmt(reduce ? to : 0)}</span>;
 }
 
 export type Voz = 'sp' | 'cl';
@@ -42,7 +71,6 @@ export function Marca({ voz, size = 10, vazio = false }: { voz: Voz; size?: numb
 export function Anel({ voz, pct, total, max }: { voz: Voz; pct: number; total: number; max: number }) {
   const t = useT();
   const reduce = useReducedMotion();
-  const n = useCount(Math.round(pct), 0.6, 0.1);
   const R = 52;
   return (
     <div className={`anel anel-${voz}`}>
@@ -60,7 +88,9 @@ export function Anel({ voz, pct, total, max }: { voz: Voz; pct: number; total: n
         />
       </svg>
       <div className="anel-centro">
-        <span className="anel-pct num">{Math.round(n)}%</span>
+        <span className="anel-pct num">
+          <Contador to={Math.round(pct)} fmt={(v) => `${Math.round(v)}%`} delay={0.1} />
+        </span>
         <span className="anel-frac num">
           {total}/{max}
         </span>
