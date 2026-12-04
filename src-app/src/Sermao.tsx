@@ -1,29 +1,13 @@
-import { ReactNode, useEffect, useRef, useState } from 'react';
-import { AnimatePresence, motion } from 'framer-motion';
+import { Ref, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { ABAS, AbaId, BLOCOS, SERMOES, Sermao, TITULO_DESCRITIVO, placar, placarBloco } from './data';
-import { Anel, Marca, Md, VOZ_NOME, Voz, useT } from './ui';
+import { Anel, Marca, Md, VOZ_NOME, Voz, useMovimentoReduzido } from './ui';
 import { ir } from './rota';
 
 const VOZES: Voz[] = ['sp', 'cl'];
 
-function Expande({ children, className }: { children: ReactNode; className?: string }) {
-  const t = useT();
-  return (
-    <motion.div
-      className={`expande ${className ?? ''}`}
-      initial={{ height: 0, opacity: 0 }}
-      animate={{ height: 'auto', opacity: 1 }}
-      exit={{ height: 0, opacity: 0 }}
-      transition={t(0.3)}
-    >
-      {children}
-    </motion.div>
-  );
-}
-
 /* ---------- Navegação ---------- */
 
-function Nav({ atual, aba }: { atual: number; aba: AbaId }) {
+function Nav({ atual, aba, listaRef }: { atual: number; aba: AbaId; listaRef: Ref<HTMLUListElement> }) {
   const ant = SERMOES[atual - 1];
   const prox = SERMOES[atual + 1];
   return (
@@ -42,7 +26,7 @@ function Nav({ atual, aba }: { atual: number; aba: AbaId }) {
           >
             ‹
           </button>
-          <ul className="pilulas">
+          <ul ref={listaRef} className="pilulas">
             {SERMOES.map((s, i) => (
               <li key={s.id}>
                 <button
@@ -94,19 +78,13 @@ function Sintese({ s }: { s: Sermao }) {
 /* ---------- Aba 2: Notas ---------- */
 
 function MiniBarra({ voz, p }: { voz: Voz; p: { total: number; max: number; pct: number } | null }) {
-  const t = useT();
   return (
     <span className="mini">
       <Marca voz={voz} />
       <span className="sr">{VOZ_NOME[voz]}</span>
       <span className={`mini-trilha${p ? '' : ' tracejada'}`}>
         {p && (
-          <motion.span
-            className={`mini-barra mini-${voz}`}
-            initial={{ width: '0%' }}
-            animate={{ width: `${p.pct}%` }}
-            transition={t(0.5, 0.1)}
-          />
+          <span className={`mini-barra mini-${voz}`} style={{ width: `${p.pct}%` }} />
         )}
       </span>
       <span className="mini-num num">{p ? `${p.total}/${p.max}` : 'não gravado'}</span>
@@ -115,7 +93,6 @@ function MiniBarra({ voz, p }: { voz: Voz; p: { total: number; max: number; pct:
 }
 
 function Pontinhos({ voz, nota }: { voz: Voz; nota: number | null }) {
-  const t = useT();
   if (nota === null) return <span className="nao-gravado">não gravado</span>;
   return (
     <span className="pontinhos" role="img" aria-label={`${VOZ_NOME[voz]} ${nota}/5`}>
@@ -123,14 +100,9 @@ function Pontinhos({ voz, nota }: { voz: Voz; nota: number | null }) {
         <span className="ponto" key={i}>
           <Marca voz={voz} vazio />
           {i < nota && (
-            <motion.span
-              className="ponto-cheio"
-              initial={{ opacity: 0, scale: 0.4 }}
-              animate={{ opacity: 1, scale: 1 }}
-              transition={t(0.2, 0.05 + i * 0.06)}
-            >
+            <span className="ponto-cheio" style={{ animationDelay: `${i * 35}ms` }}>
               <Marca voz={voz} />
-            </motion.span>
+            </span>
           )}
         </span>
       ))}
@@ -165,22 +137,20 @@ function CriterioLinha({ s, k }: { s: Sermao; k: number }) {
           ))}
         </span>
       </button>
-      <AnimatePresence initial={false}>
-        {aberto && (
-          <Expande>
-            <div className="duas">
-              {VOZES.map((v) => (
-                <div className={`just just-${v}`} key={v}>
-                  <p className="just-voz">
-                    <Marca voz={v} /> {VOZ_NOME[v]}
-                  </p>
-                  <Md text={just[v]} />
-                </div>
-              ))}
-            </div>
-          </Expande>
-        )}
-      </AnimatePresence>
+      {aberto && (
+        <div className="expande">
+          <div className="duas">
+            {VOZES.map((v) => (
+              <div className={`just just-${v}`} key={v}>
+                <p className="just-voz">
+                  <Marca voz={v} /> {VOZ_NOME[v]}
+                </p>
+                <Md text={just[v]} />
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
     </li>
   );
 }
@@ -215,17 +185,15 @@ function Notas({ s }: { s: Sermao }) {
                 ⌄
               </span>
             </button>
-            <AnimatePresence initial={false}>
-              {aberto && (
-                <Expande>
-                  <ul className="criterios">
-                    {b.criterios.map((_, ci) => (
-                      <CriterioLinha key={ci} s={s} k={bi * 4 + ci} />
-                    ))}
-                  </ul>
-                </Expande>
-              )}
-            </AnimatePresence>
+            {aberto && (
+              <div className="expande">
+                <ul className="criterios">
+                  {b.criterios.map((_, ci) => (
+                    <CriterioLinha key={ci} s={s} k={bi * 4 + ci} />
+                  ))}
+                </ul>
+              </div>
+            )}
           </section>
         );
       })}
@@ -238,22 +206,20 @@ function Notas({ s }: { s: Sermao }) {
         >
           Vereditos
         </button>
-        <AnimatePresence initial={false}>
-          {vereditos && (
-            <Expande>
-              <div className="duas vereditos">
-                {VOZES.map((v) => (
-                  <div className={`just just-${v}`} key={v}>
-                    <p className="just-voz">
-                      <Marca voz={v} /> {VOZ_NOME[v]}
-                    </p>
-                    <p>{s.vereditos[v]}</p>
-                  </div>
-                ))}
-              </div>
-            </Expande>
-          )}
-        </AnimatePresence>
+        {vereditos && (
+          <div className="expande">
+            <div className="duas vereditos">
+              {VOZES.map((v) => (
+                <div className={`just just-${v}`} key={v}>
+                  <p className="just-voz">
+                    <Marca voz={v} /> {VOZ_NOME[v]}
+                  </p>
+                  <p>{s.vereditos[v]}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        )}
       </div>
     </div>
   );
@@ -370,10 +336,20 @@ function Resumo({ s }: { s: Sermao }) {
   );
 }
 
+const PAINEIS = { sintese: Sintese, notas: Notas, pastores: Pastores, ias: Ias, resumo: Resumo };
+
+function mostrarNaFaixa(faixa: HTMLElement, item: HTMLElement) {
+  const inicio = item.offsetLeft;
+  const fim = inicio + item.offsetWidth;
+  const direita = faixa.scrollLeft + faixa.clientWidth;
+  if (inicio < faixa.scrollLeft) faixa.scrollLeft = inicio;
+  else if (fim > direita) faixa.scrollLeft = fim - faixa.clientWidth;
+}
+
 /* ---------- Tela ---------- */
 
-export function SermaoTela({ id, aba }: { id: string; aba: AbaId }) {
-  const t = useT();
+export function SermaoTela({ id, aba, direcao }: { id: string; aba: AbaId; direcao: string }) {
+  const reduzir = useMovimentoReduzido();
   const atual = SERMOES.findIndex((x) => x.id === id);
   const s = SERMOES[atual];
   const ant = SERMOES[atual - 1];
@@ -382,14 +358,52 @@ export function SermaoTela({ id, aba }: { id: string; aba: AbaId }) {
   const cl = placar(s.cl);
   const toque = useRef<{ x: number; y: number } | null>(null);
 
+  const abas = useRef<HTMLDivElement>(null);
+  const pilulas = useRef<HTMLUListElement>(null);
+  const painel = useRef<HTMLElement>(null);
+  const abaAnterior = useRef({ id, aba });
+
+  useLayoutEffect(() => {
+    const lista = abas.current;
+    const selecionada = lista?.querySelector<HTMLButtonElement>('[aria-selected="true"]');
+    if (!lista || !selecionada) return;
+    mostrarNaFaixa(lista, selecionada);
+    if (lista.contains(document.activeElement)) selecionada.focus({ preventScroll: true });
+
+    const anterior = abaAnterior.current;
+    abaAnterior.current = { id, aba };
+    if (reduzir || anterior.id !== id || anterior.aba === aba) return;
+    const origem = lista.querySelector<HTMLElement>(`#aba-${anterior.aba}`);
+    const sublinhado = selecionada.querySelector('.sublinhado');
+    if (!origem || !sublinhado?.animate) return;
+    const deslocamento = origem.offsetLeft - selecionada.offsetLeft;
+    const escala = (origem.offsetWidth - 16) / (selecionada.offsetWidth - 16);
+    const transicao = sublinhado.animate(
+      [{ transform: `translateX(${deslocamento}px) scaleX(${escala})` }, { transform: 'none' }],
+      { duration: 220, easing: 'cubic-bezier(.22, 1, .36, 1)' },
+    );
+    return () => transicao.cancel();
+  }, [aba, id, reduzir]);
+
+  useLayoutEffect(() => {
+    const lista = pilulas.current;
+    const selecionada = lista?.querySelector<HTMLElement>('[aria-current="page"]');
+    if (lista && selecionada) mostrarNaFaixa(lista, selecionada);
+  }, [id]);
+
   useEffect(() => {
     const tecla = (e: KeyboardEvent) => {
       if (e.altKey || e.ctrlKey || e.metaKey || e.defaultPrevented) return;
-      if (document.querySelector('[role="dialog"]')) return;
+      if (e.target instanceof HTMLElement && e.target.closest('input, textarea, select, [contenteditable]')) return;
       if (e.key === 'ArrowLeft' && ant) ir(`#/sermao/${ant.id}/${aba}`);
       else if (e.key === 'ArrowRight' && prox) ir(`#/sermao/${prox.id}/${aba}`);
       else if (e.key === 'Escape') ir('#/');
-      else if (/^[1-5]$/.test(e.key)) ir(`#/sermao/${s.id}/${ABAS[Number(e.key) - 1].id}`);
+      else if (/^[1-5]$/.test(e.key)) {
+        if (painel.current?.contains(document.activeElement)) {
+          abas.current?.querySelector<HTMLButtonElement>('[aria-selected="true"]')?.focus();
+        }
+        ir(`#/sermao/${s.id}/${ABAS[Number(e.key) - 1].id}`);
+      }
       else return;
       e.preventDefault();
     };
@@ -397,18 +411,17 @@ export function SermaoTela({ id, aba }: { id: string; aba: AbaId }) {
     return () => window.removeEventListener('keydown', tecla);
   }, [s, ant, prox, aba]);
 
-  const PAINEIS: Record<AbaId, ReactNode> = {
-    sintese: <Sintese s={s} />,
-    notas: <Notas s={s} />,
-    pastores: <Pastores s={s} />,
-    ias: <Ias s={s} />,
-    resumo: <Resumo s={s} />,
-  };
+  const Painel = PAINEIS[aba];
 
   return (
     <div
       className="tela-sermao"
-      onTouchStart={(e) => (toque.current = { x: e.touches[0].clientX, y: e.touches[0].clientY })}
+      onTouchStart={(e) => {
+        toque.current = null;
+        if (e.touches.length !== 1 || (e.target as Element).closest('.pilulas, .abas')) return;
+        toque.current = { x: e.touches[0].clientX, y: e.touches[0].clientY };
+      }}
+      onTouchCancel={() => (toque.current = null)}
       onTouchEnd={(e) => {
         const ini = toque.current;
         toque.current = null;
@@ -420,11 +433,11 @@ export function SermaoTela({ id, aba }: { id: string; aba: AbaId }) {
         if (dx > 0 && ant) ir(`#/sermao/${ant.id}/${aba}`);
       }}
     >
-      <Nav atual={atual} aba={aba} />
-      <main className="pagina sermao">
+      <Nav atual={atual} aba={aba} listaRef={pilulas} />
+      <main key={id} className={`pagina sermao entra-${direcao}`}>
         <header className="cab">
           <p className="cab-texto">{s.texto}</p>
-          <h1 className="serif cab-nome">{s.nome}</h1>
+          <h1 className="serif cab-nome" tabIndex={-1}>{s.nome}</h1>
           <p className="cab-titulo">
             <em>{s.titulo}</em>
             {TITULO_DESCRITIVO.has(s.id) && <span className="descritivo"> (título descritivo)</span>}
@@ -442,7 +455,26 @@ export function SermaoTela({ id, aba }: { id: string; aba: AbaId }) {
           </p>
         )}
 
-        <div className="abas" role="tablist" aria-label="Abas do sermão">
+        <div
+          ref={abas}
+          className="abas"
+          role="tablist"
+          aria-label="Abas do sermão"
+          onKeyDown={(e) => {
+            const atual = ABAS.findIndex((a) => a.id === aba);
+            const ultima = ABAS.length - 1;
+            const destinos: Record<string, number> = {
+              ArrowLeft: (atual + ultima) % ABAS.length,
+              ArrowRight: (atual + 1) % ABAS.length,
+              Home: 0,
+              End: ultima,
+            };
+            const destino = destinos[e.key];
+            if (typeof destino !== 'number' || e.altKey || e.ctrlKey || e.metaKey) return;
+            e.preventDefault();
+            ir(`#/sermao/${id}/${ABAS[destino].id}`);
+          }}
+        >
           {ABAS.map((a) => (
             <button
               key={a.id}
@@ -456,27 +488,23 @@ export function SermaoTela({ id, aba }: { id: string; aba: AbaId }) {
               onClick={() => ir(`#/sermao/${s.id}/${a.id}`)}
             >
               {a.nome}
-              {a.id === aba && <motion.span layoutId="sublinhado" className="sublinhado" transition={t(0.3)} />}
+              {a.id === aba && <span className="sublinhado" aria-hidden="true" />}
             </button>
           ))}
         </div>
 
-        <AnimatePresence mode="wait" initial={false}>
-          <motion.section
-            key={aba}
-            id="painel"
-            role="tabpanel"
-            aria-labelledby={`aba-${aba}`}
-            data-aba={aba}
-            className="painel"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={t(0.2)}
-          >
-            {PAINEIS[aba]}
-          </motion.section>
-        </AnimatePresence>
+        <section
+          ref={painel}
+          key={aba}
+          id="painel"
+          role="tabpanel"
+          aria-labelledby={`aba-${aba}`}
+          data-aba={aba}
+          className="painel"
+          tabIndex={0}
+        >
+          <Painel s={s} />
+        </section>
 
         <footer className="rodape-sermao">
           {ant ? (

@@ -49,6 +49,9 @@ async function abrir(reduce) {
     dispatchEvent: () => false,
   });
   w.scrollTo = () => {};
+  // jsdom não implementa o comportamento modal nativo do Chrome.
+  w.HTMLDialogElement.prototype.showModal = function () { this.open = true; };
+  w.HTMLDialogElement.prototype.close = function () { this.open = false; };
   w.ResizeObserver = class { observe() {} unobserve() {} disconnect() {} };
   w.IntersectionObserver = class { observe() {} unobserve() {} disconnect() {} takeRecords() { return []; } };
   const erros = [];
@@ -89,10 +92,10 @@ console.log('Passo 1: rotas (reduced-motion)');
   // Como ler abre e fecha com Esc
   [...doc.querySelectorAll('button')].find((b) => b.textContent === 'Como ler').click();
   await espera(100);
-  check(!!doc.querySelector('[role="dialog"]'), 'camada Como ler abre');
-  w.dispatchEvent(new w.KeyboardEvent('keydown', { key: 'Escape' }));
+  check(!!doc.querySelector('dialog[open]'), 'camada Como ler abre');
+  doc.querySelector('dialog[open]').dispatchEvent(new w.Event('cancel', { cancelable: true }));
   await espera(150);
-  check(!doc.querySelector('[role="dialog"]'), 'Como ler fecha com Esc');
+  check(!doc.querySelector('dialog[open]'), 'Como ler fecha com Esc');
 
   for (const id of IDS) {
     for (const aba of ABAS) {

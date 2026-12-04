@@ -1,17 +1,15 @@
-import { useEffect, useRef, useState } from 'react';
-import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { ABAS, AbaId, SERMOES } from './data';
 import { Noite } from './Noite';
 import { SermaoTela } from './Sermao';
 import { ComoLer } from './ComoLer';
-import { EASE } from './ui';
 
-export type Rota = { tela: 'noite' } | { tela: 'sermao'; id: string; aba: AbaId };
+type Rota = { tela: 'noite' } | { tela: 'sermao'; id: string; aba: AbaId };
 
 function lerRota(): Rota {
-  const m = window.location.hash.match(/^#\/sermao\/([^/]+)(?:\/([^/]+))?/);
+  const m = window.location.hash.match(/^#\/sermao\/([^/]+)(?:\/([^/]+))?\/?$/);
   if (m && SERMOES.some((s) => s.id === m[1])) {
-    const aba = (ABAS.find((a) => a.id === m[2])?.id ?? 'sintese') as AbaId;
+    const aba = ABAS.find((a) => a.id === m[2])?.id ?? 'sintese';
     return { tela: 'sermao', id: m[1], aba };
   }
   return { tela: 'noite' };
@@ -20,55 +18,45 @@ function lerRota(): Rota {
 const idx = (r: Rota) => (r.tela === 'noite' ? -1 : SERMOES.findIndex((s) => s.id === r.id));
 
 export function App() {
-  const [rota, setRota] = useState<Rota>(lerRota);
-  const [dir, setDir] = useState(1);
+  const [{ rota, direcao }, setPagina] = useState(() => ({ rota: lerRota(), direcao: 'esquerda' }));
   const [comoLer, setComoLer] = useState(false);
-  const anterior = useRef(rota);
-  const reduce = useReducedMotion();
+  const fecharComoLer = useCallback(() => setComoLer(false), []);
+  const conteudo = useRef<HTMLDivElement>(null);
+  const atual = idx(rota);
+  const anterior = useRef(atual);
 
   useEffect(() => {
     const on = () => {
-      const nova = lerRota();
-      const a = idx(anterior.current);
-      const b = idx(nova);
-      if (a !== b) {
-        setDir(b > a ? 1 : -1);
-        window.scrollTo?.(0, 0);
-      }
-      anterior.current = nova;
-      setRota(nova);
+      fecharComoLer();
+      const rota = lerRota();
+      setPagina((pagina) => {
+        const origem = idx(pagina.rota);
+        const destino = idx(rota);
+        const direcao = destino === origem ? pagina.direcao : destino < origem ? 'direita' : 'esquerda';
+        return { rota, direcao };
+      });
     };
     window.addEventListener('hashchange', on);
     return () => window.removeEventListener('hashchange', on);
-  }, []);
+  }, [fecharComoLer]);
 
-  const chave = rota.tela === 'noite' ? 'noite' : `sermao-${rota.id}`;
-  const dx = reduce ? 0 : 48;
+  useLayoutEffect(() => {
+    if (anterior.current === atual) return;
+    anterior.current = atual;
+    window.scrollTo(0, 0);
+    conteudo.current?.querySelector('h1')?.focus({ preventScroll: true });
+  }, [atual]);
 
   return (
     <>
-      <AnimatePresence mode="wait" custom={dir} initial={false}>
-        <motion.div
-          key={chave}
-          custom={dir}
-          variants={{
-            entra: (d: number) => ({ x: d * dx, opacity: 0 }),
-            fica: { x: 0, opacity: 1 },
-            sai: (d: number) => ({ x: -d * dx, opacity: 0 }),
-          }}
-          initial="entra"
-          animate="fica"
-          exit="sai"
-          transition={reduce ? { duration: 0 } : { duration: 0.35, ease: EASE }}
-        >
-          {rota.tela === 'noite' ? (
-            <Noite abrirComoLer={() => setComoLer(true)} />
-          ) : (
-            <SermaoTela id={rota.id} aba={rota.aba} />
-          )}
-        </motion.div>
-      </AnimatePresence>
-      <ComoLer aberto={comoLer} fechar={() => setComoLer(false)} />
+      <div ref={conteudo}>
+        {rota.tela === 'noite' ? (
+          <Noite abrirComoLer={() => setComoLer(true)} />
+        ) : (
+          <SermaoTela id={rota.id} aba={rota.aba} direcao={direcao} />
+        )}
+      </div>
+      <ComoLer aberto={comoLer} fechar={fecharComoLer} />
     </>
   );
 }
