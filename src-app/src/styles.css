@@ -13,6 +13,7 @@
   --sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --raio: 14px;
   --largura: 720px;
+  --suave: cubic-bezier(.22, 1, .36, 1);
   color-scheme: light dark;
 }
 
@@ -77,7 +78,7 @@ button { font: inherit; color: inherit; }
 
 .ranking { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
 .rk-linha {
-  width: 100%; text-align: left; cursor: pointer;
+  width: 100%; text-align: left; cursor: pointer; touch-action: manipulation;
   display: grid; grid-template-columns: 44px 150px 1fr 76px; align-items: center; column-gap: 16px;
   background: transparent; border: 1px solid var(--fio); border-radius: var(--raio);
   padding: 14px 18px; transition: transform .2s, border-color .2s, background-color .2s;
@@ -91,28 +92,32 @@ button { font: inherit; color: inherit; }
   font-size: 11px; font-weight: 500; color: var(--cinza); border: 1px solid var(--fio-forte);
   border-radius: 999px; padding: 0 7px; line-height: 18px;
 }
-.rk-trilha { position: relative; height: 22px; display: block; }
+.rk-trilha { position: relative; height: 22px; display: block; overflow: clip; }
 .rk-trilha::before {
   content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 6px; margin-top: -3px;
   background: var(--fio); border-radius: 3px;
 }
 .rk-barra { position: absolute; left: 0; top: 50%; height: 6px; margin-top: -3px; background: var(--barra); border-radius: 3px; display: block; }
-.rk-marca { position: absolute; top: 50%; transform: translate(-50%, -50%); display: block; line-height: 0; }
-.rk-marca .marca { stroke: var(--papel); stroke-width: 1.4; }
-.rk-media { text-align: right; font-weight: 600; font-size: 18px; }
-.rk-extra { grid-column: 2 / -1; overflow: hidden; display: block; color: var(--cinza); font-size: 14px; }
-.rk-extra-in { display: block; padding-top: 8px; }
+.rk-marca { position: absolute; inset: 50% 0 auto; transform: translateX(var(--posicao)); line-height: 0; }
+.rk-marca .marca { position: absolute; transform: translate(-50%, -50%); stroke: var(--papel); stroke-width: 1.4; }
+.rk-linha > .contagem { text-align: right; min-width: 6ch; }
+.rk-media { font-weight: 600; font-size: 18px; }
+.rk-extra { grid-column: 2 / -1; padding-top: 8px; display: block; color: var(--cinza); font-size: 14px; }
 
 .rodape-noite { margin-top: 32px; color: var(--cinza); font-size: 15px; }
 
 /* ---------- Camada Como ler ---------- */
 .camada-fundo {
-  position: fixed; inset: 0; background: rgba(20, 19, 17, .35); z-index: 50;
-  display: flex; align-items: center; justify-content: center; padding: 20px;
+  position: fixed; inset: 0; margin: 0; border: 0; width: 100%; height: 100%;
+  max-width: none; max-height: none; padding: 20px; background: transparent; color: inherit;
 }
+.camada-fundo[open] { display: flex; align-items: center; justify-content: center; }
+.camada-fundo::backdrop { background: rgba(20, 19, 17, .35); }
+html:has(.camada-fundo[open]) { overflow: hidden; }
+html { scrollbar-gutter: stable; }
 .camada {
   background: var(--papel); border: 1px solid var(--fio-forte); border-radius: var(--raio);
-  max-width: 560px; width: 100%; padding: 28px; max-height: 90vh; overflow: auto;
+  max-width: 560px; width: 100%; padding: 28px; max-height: 90vh; max-height: 90dvh; overflow: auto; overscroll-behavior: contain;
 }
 .camada h2 { margin: 0 0 12px; font-weight: 500; font-size: 26px; }
 .avisos { margin: 0 0 20px; padding-left: 20px; }
@@ -134,7 +139,7 @@ button { font: inherit; color: inherit; }
 }
 .seta:hover:not(:disabled) { border-color: var(--fio-forte); color: var(--tinta); }
 .seta:disabled { opacity: .3; cursor: default; }
-.pilulas { list-style: none; display: flex; gap: 6px; margin: 0; padding: 0; flex-wrap: wrap; justify-content: center; }
+.pilulas { position: relative; list-style: none; display: flex; gap: 6px; margin: 0; padding: 0; flex-wrap: wrap; justify-content: center; }
 .pilula {
   border: 1px solid var(--fio-forte); background: transparent; border-radius: 999px;
   padding: 3px 12px; font-size: 14px; cursor: pointer; transition: transform .2s, border-color .2s;
@@ -152,7 +157,7 @@ button { font: inherit; color: inherit; }
 .anel { position: relative; width: 150px; text-align: center; }
 .anel-svg { width: 150px; height: 150px; display: block; }
 .anel-trilha { fill: none; stroke: var(--fio); stroke-width: 8; }
-.anel-traco { fill: none; stroke-width: 8; stroke-linecap: round; }
+.anel-traco { fill: none; stroke-width: 8; stroke-linecap: round; stroke-dasharray: var(--nota) 100; }
 .anel-sp .anel-traco { stroke: var(--sp); }
 .anel-cl .anel-traco { stroke: var(--cl); }
 .anel-centro {
@@ -168,14 +173,14 @@ button { font: inherit; color: inherit; }
   border-radius: var(--raio); padding: 10px 14px; margin: 0 0 24px; text-align: center;
 }
 
-.abas { display: flex; gap: 4px; border-bottom: 1px solid var(--fio); margin: 16px 0 24px; overflow-x: auto; }
+.abas { position: relative; display: flex; gap: 4px; border-bottom: 1px solid var(--fio); margin: 16px 0 24px; overflow-x: auto; }
 .aba {
   position: relative; background: none; border: 0; padding: 10px 12px 12px; cursor: pointer;
-  color: var(--cinza); white-space: nowrap; font-size: 15px;
+  color: var(--cinza); white-space: nowrap; font-size: 15px; font-weight: 600;
 }
 .aba:hover { color: var(--tinta); }
-.aba.atual { color: var(--tinta); font-weight: 600; }
-.sublinhado { position: absolute; left: 8px; right: 8px; bottom: -1px; height: 2px; background: var(--tinta); border-radius: 2px; }
+.aba.atual { color: var(--tinta); }
+.sublinhado { transform-origin: left; position: absolute; left: 8px; right: 8px; bottom: 0; height: 2px; background: var(--tinta); border-radius: 2px; }
 
 .painel { min-height: 200px; }
 .cartao { border: 1px solid var(--fio); border-radius: var(--raio); }
@@ -208,7 +213,7 @@ button { font: inherit; color: inherit; }
 .chevron { color: var(--cinza); transition: transform .25s; text-align: center; }
 .chevron.aberto { transform: rotate(180deg); }
 
-.expande { overflow: hidden; }
+.bloco-linha:focus-visible, .aba:focus-visible, .pilula:focus-visible { outline-offset: -3px; }
 .criterios { list-style: none; margin: 0; padding: 0 18px 12px; }
 .criterio { border-top: 1px solid var(--fio); }
 .criterio-linha {
@@ -282,16 +287,16 @@ button { font: inherit; color: inherit; }
   .rk-linha { grid-template-columns: 36px 1fr auto; row-gap: 10px; padding: 14px; }
   .rk-pos { font-size: 28px; grid-row: 1; }
   .rk-trilha { grid-column: 1 / -1; grid-row: 2; }
-  .rk-media { grid-row: 1; grid-column: 3; }
+  .rk-linha > .contagem { grid-row: 1; grid-column: 3; }
   .rk-extra { grid-column: 1 / -1; }
   .nav-in { flex-wrap: wrap; padding: 6px 10px; gap: 4px; }
   .nav-centro { flex-basis: 100%; }
   .pilulas { flex-wrap: nowrap; overflow-x: auto; justify-content: flex-start; padding-bottom: 2px; }
   .pilula { white-space: nowrap; }
+  .pilulas, .abas { overscroll-behavior-x: contain; }
   .aneis { gap: 20px; }
-  .anel, .anel-svg { width: 130px; }
-  .anel-svg { height: 130px; }
-  .anel-centro { height: 130px; }
+  .anel, .anel-svg { width: clamp(106px, 40vw, 130px); }
+  .anel-svg, .anel-centro { height: clamp(106px, 40vw, 130px); }
   .anel-pct { font-size: 30px; }
   .sintese-linha { grid-template-columns: 1fr; gap: 4px; }
   .bloco-linha { grid-template-columns: 1fr 20px; }
@@ -300,11 +305,41 @@ button { font: inherit; color: inherit; }
   .criterio-vozes { justify-content: flex-start; }
   .criterio-voz { justify-content: flex-start; min-width: 0; }
   .duas { grid-template-columns: 1fr; }
-  .camada-fundo { align-items: flex-end; padding: 0; }
+  .camada-fundo[open] { align-items: flex-end; padding: 0; }
   .camada { border-radius: var(--raio) var(--raio) 0 0; max-width: none; border-bottom: 0; }
 }
 
+/* O conteúdo ocupa a posição final desde o primeiro quadro. */
+@media (prefers-reduced-motion: no-preference) {
+  .noite > header { animation: subir .35s var(--suave) both; }
+  .rk-item { animation: subir .3s var(--suave) var(--atraso) both; }
+  .rk-barra, .mini-barra {
+    transform-origin: left center;
+    animation: crescer .45s var(--suave) var(--atraso, .05s) both;
+  }
+  .rk-marca { animation: posicionar .5s var(--suave) var(--atraso) both; }
+  .rk-marca:last-child { animation-delay: calc(var(--atraso) + .06s); }
+  .sermao { animation: entrar .24s var(--suave); }
+  .entra-esquerda { --entrada: 12px; }
+  .entra-direita { --entrada: -12px; }
+  .painel, .expande, .rk-extra, .camada-fundo::backdrop { animation: aparecer .16s ease-out; }
+  .camada { animation: subir .22s var(--suave); }
+  .ponto-cheio { animation: preencher .16s var(--suave) both; }
+  .anel-traco { animation: desenhar .48s var(--suave) .1s both; }
+}
+
+@keyframes aparecer { from { opacity: .55; } }
+@keyframes subir { from { opacity: 0; transform: translateY(8px); } }
+@keyframes entrar { from { opacity: .55; transform: translateX(var(--entrada)); } }
+@keyframes crescer { from { transform: scaleX(0); } }
+@keyframes posicionar { from { transform: translateX(0); } }
+@keyframes preencher { from { opacity: 0; transform: scale(.5); } }
+@keyframes desenhar { from { stroke-dasharray: 0 100; } }
+
+.tela-sermao { overflow-x: clip; }
+.anel-centro .contagem { line-height: 1; }
+
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { transition-duration: 0ms !important; animation-duration: 0ms !important; }
+  *, *::before, *::after { transition-duration: 0ms !important; }
   .rk-linha:hover, .rk-linha.ativa, .botao:hover, .pilula:hover { transform: none; }
 }
