@@ -1,10 +1,11 @@
-import { useEffect, useRef, useState } from 'react';
-import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
+import { useCallback, useEffect, useRef, useState } from 'react';
+import { AnimatePresence, MotionConfig, motion, useReducedMotion } from 'framer-motion';
 import { ABAS, AbaId, SERMOES } from './data';
 import { Noite } from './Noite';
 import { SermaoTela } from './Sermao';
 import { ComoLer } from './ComoLer';
 import { EASE } from './ui';
+import { marcarNavegacao } from './rota';
 
 export type Rota = { tela: 'noite' } | { tela: 'sermao'; id: string; aba: AbaId };
 
@@ -17,10 +18,30 @@ function lerRota(): Rota {
   return { tela: 'noite' };
 }
 
+const hashDe = (r: Rota) => (r.tela === 'noite' ? '#/' : `#/sermao/${r.id}/${r.aba}`);
+
+/** Corrige hashes incompletos ou inválidos (ex.: "#/sermao/x", "#/lixo") sem criar entrada no histórico. */
+function normalizar(r: Rota) {
+  const h = hashDe(r);
+  if (window.location.hash !== h) {
+    try {
+      history.replaceState(null, '', h);
+    } catch {
+      /* file:// em navegadores antigos: ignora */
+    }
+  }
+}
+
 const idx = (r: Rota) => (r.tela === 'noite' ? -1 : SERMOES.findIndex((s) => s.id === r.id));
 
+const topo = () => window.scrollTo?.(0, 0);
+
 export function App() {
-  const [rota, setRota] = useState<Rota>(lerRota);
+  const [rota, setRota] = useState<Rota>(() => {
+    const r = lerRota();
+    normalizar(r);
+    return r;
+  });
   const [dir, setDir] = useState(1);
   const [comoLer, setComoLer] = useState(false);
   const anterior = useRef(rota);
@@ -29,11 +50,12 @@ export function App() {
   useEffect(() => {
     const on = () => {
       const nova = lerRota();
+      normalizar(nova);
       const a = idx(anterior.current);
       const b = idx(nova);
       if (a !== b) {
         setDir(b > a ? 1 : -1);
-        window.scrollTo?.(0, 0);
+        marcarNavegacao();
       }
       anterior.current = nova;
       setRota(nova);
@@ -42,33 +64,43 @@ export function App() {
     return () => window.removeEventListener('hashchange', on);
   }, []);
 
-  const chave = rota.tela === 'noite' ? 'noite' : `sermao-${rota.id}`;
-  const dx = reduce ? 0 : 48;
+  const abrirComoLer = useCallback(() => setComoLer(true), []);
+  const fecharComoLer = useCallback(() => setComoLer(false), []);
+
+  const tela = rota.tela;
+  const dx = reduce ? 0 : 40;
 
   return (
-    <>
-      <AnimatePresence mode="wait" custom={dir} initial={false}>
-        <motion.div
-          key={chave}
-          custom={dir}
-          variants={{
-            entra: (d: number) => ({ x: d * dx, opacity: 0 }),
-            fica: { x: 0, opacity: 1 },
-            sai: (d: number) => ({ x: -d * dx, opacity: 0 }),
-          }}
-          initial="entra"
-          animate="fica"
-          exit="sai"
-          transition={reduce ? { duration: 0 } : { duration: 0.35, ease: EASE }}
-        >
-          {rota.tela === 'noite' ? (
-            <Noite abrirComoLer={() => setComoLer(true)} />
-          ) : (
-            <SermaoTela id={rota.id} aba={rota.aba} />
-          )}
-        </motion.div>
-      </AnimatePresence>
-      <ComoLer aberto={comoLer} fechar={() => setComoLer(false)} />
-    </>
+    <MotionConfig reducedMotion="user">
+      <div className="app">
+        {/* Troca entre "A noite" e a tela de sermão. A troca de um sermão para outro
+            acontece dentro de SermaoTela, para a barra de navegação ficar parada. */}
+        <AnimatePresence mode="wait" custom={dir} initial={false} onExitComplete={topo}>
+          <motion.div
+            key={tela}
+            custom={dir}
+            variants={{
+              entra: (d: number) => ({ x: d * dx, opacity: 0 }),
+              fica: { x: 0, opacity: 1, transition: reduce ? { duration: 0 } : { duration: 0.28, ease: EASE } },
+              sai: (d: number) => ({
+                x: (-d * dx) / 2,
+                opacity: 0,
+                transition: reduce ? { duration: 0 } : { duration: 0.14, ease: 'easeIn' },
+              }),
+            }}
+            initial="entra"
+            animate="fica"
+            exit="sai"
+          >
+            {rota.tela === 'noite' ? (
+              <Noite abrirComoLer={abrirComoLer} />
+            ) : (
+              <SermaoTela id={rota.id} aba={rota.aba} dir={dir} />
+            )}
+          </motion.div>
+        </AnimatePresence>
+        <ComoLer aberto={comoLer} fechar={fecharComoLer} />
+      </div>
+    </MotionConfig>
   );
 }

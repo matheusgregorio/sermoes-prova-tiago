@@ -1,8 +1,8 @@
-import { ReactNode, useEffect, useRef, useState } from 'react';
-import { AnimatePresence, motion } from 'framer-motion';
+import { ReactNode, useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { ABAS, AbaId, BLOCOS, SERMOES, Sermao, TITULO_DESCRITIVO, placar, placarBloco } from './data';
-import { Anel, Marca, Md, VOZ_NOME, Voz, useT } from './ui';
-import { ir } from './rota';
+import { Anel, EASE, Marca, Md, VOZ_NOME, Voz, useT } from './ui';
+import { ir, useFocoAoEntrar } from './rota';
 
 const VOZES: Voz[] = ['sp', 'cl'];
 
@@ -23,9 +23,34 @@ function Expande({ children, className }: { children: ReactNode; className?: str
 
 /* ---------- Navegação ---------- */
 
+/**
+ * Numa fileira com rolagem horizontal (pílulas e abas no celular), traz o item marcado
+ * para a vista só se ele estiver cortado, sem rolar a página.
+ */
+function centralizar(lista: HTMLElement | null, sel: string, suave: boolean) {
+  if (!lista || lista.scrollWidth <= lista.clientWidth) return;
+  const el = lista.querySelector<HTMLElement>(sel);
+  if (!el) return;
+  const margem = 24;
+  const ini = el.offsetLeft;
+  const fim = ini + el.offsetWidth;
+  let alvo: number | null = null;
+  if (ini < lista.scrollLeft) alvo = ini - margem;
+  else if (fim > lista.scrollLeft + lista.clientWidth) alvo = fim - lista.clientWidth + margem;
+  if (alvo === null) return;
+  lista.scrollTo({ left: Math.max(0, alvo), behavior: suave ? 'smooth' : 'auto' });
+}
+
 function Nav({ atual, aba }: { atual: number; aba: AbaId }) {
   const ant = SERMOES[atual - 1];
   const prox = SERMOES[atual + 1];
+  const reduce = useReducedMotion();
+  const lista = useRef<HTMLUListElement>(null);
+  const primeira = useRef(true);
+  useEffect(() => {
+    centralizar(lista.current, '[aria-current="page"]', !reduce && !primeira.current);
+    primeira.current = false;
+  }, [atual, reduce]);
   return (
     <nav className="nav" aria-label="Sermões">
       <div className="nav-in">
@@ -42,7 +67,7 @@ function Nav({ atual, aba }: { atual: number; aba: AbaId }) {
           >
             ‹
           </button>
-          <ul className="pilulas">
+          <ul className="pilulas" ref={lista}>
             {SERMOES.map((s, i) => (
               <li key={s.id}>
                 <button
@@ -103,8 +128,8 @@ function MiniBarra({ voz, p }: { voz: Voz; p: { total: number; max: number; pct:
         {p && (
           <motion.span
             className={`mini-barra mini-${voz}`}
-            initial={{ width: '0%' }}
-            animate={{ width: `${p.pct}%` }}
+            initial={{ scaleX: 0 }}
+            animate={{ scaleX: p.pct / 100 }}
             transition={t(0.5, 0.1)}
           />
         )}
@@ -115,7 +140,6 @@ function MiniBarra({ voz, p }: { voz: Voz; p: { total: number; max: number; pct:
 }
 
 function Pontinhos({ voz, nota }: { voz: Voz; nota: number | null }) {
-  const t = useT();
   if (nota === null) return <span className="nao-gravado">não gravado</span>;
   return (
     <span className="pontinhos" role="img" aria-label={`${VOZ_NOME[voz]} ${nota}/5`}>
@@ -123,14 +147,9 @@ function Pontinhos({ voz, nota }: { voz: Voz; nota: number | null }) {
         <span className="ponto" key={i}>
           <Marca voz={voz} vazio />
           {i < nota && (
-            <motion.span
-              className="ponto-cheio"
-              initial={{ opacity: 0, scale: 0.4 }}
-              animate={{ opacity: 1, scale: 1 }}
-              transition={t(0.2, 0.05 + i * 0.06)}
-            >
+            <span className="ponto-cheio" style={{ animationDelay: `${50 + i * 60}ms` }}>
               <Marca voz={voz} />
-            </motion.span>
+            </span>
           )}
         </span>
       ))}
@@ -370,22 +389,166 @@ function Resumo({ s }: { s: Sermao }) {
   );
 }
 
+/* ---------- Abas ---------- */
+
+/**
+ * Abas com um único sublinhado que desliza via transform (translateX + scaleX),
+ * medido do botão ativo. Substitui o layoutId, que media layout a cada troca e
+ * se confundia quando a tela inteira estava deslizando.
+ */
+function Abas({ s, aba }: { s: Sermao; aba: AbaId }) {
+  const lista = useRef<HTMLDivElement>(null);
+  const ind = useRef<HTMLSpanElement>(null);
+  const reduce = useReducedMotion();
+  const montou = useRef(false);
+
+  useLayoutEffect(() => {
+    const el = lista.current;
+    const i = ind.current;
+    if (!el || !i) return;
+    const pos = () => {
+      const b = el.querySelector<HTMLElement>('[aria-selected="true"]');
+      if (!b) return;
+      i.style.transform = `translateX(${b.offsetLeft + 8}px) scaleX(${Math.max(0, b.offsetWidth - 16) / 100})`;
+    };
+    pos();
+    centralizar(el, '[aria-selected="true"]', !reduce && montou.current);
+    if (!montou.current) {
+      // 1ª posição sem transição; depois liga a transição
+      requestAnimationFrame(() => i.classList.add('pronto'));
+      montou.current = true;
+    }
+    if (typeof ResizeObserver === 'undefined') return;
+    const ro = new ResizeObserver(pos);
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, [aba, reduce]);
+
+  return (
+    <div className="abas" role="tablist" aria-label="Abas do sermão" ref={lista}>
+      {ABAS.map((a) => (
+        <button
+          key={a.id}
+          type="button"
+          role="tab"
+          id={`aba-${a.id}`}
+          aria-selected={a.id === aba}
+          aria-controls="painel"
+          tabIndex={a.id === aba ? 0 : -1}
+          className={`aba${a.id === aba ? ' atual' : ''}`}
+          onClick={() => ir(`#/sermao/${s.id}/${a.id}`)}
+        >
+          {a.nome}
+        </button>
+      ))}
+      <span ref={ind} className="sublinhado" aria-hidden="true" />
+    </div>
+  );
+}
+
+function Painel({ s, aba }: { s: Sermao; aba: AbaId }) {
+  switch (aba) {
+    case 'sintese':
+      return <Sintese s={s} />;
+    case 'notas':
+      return <Notas s={s} />;
+    case 'pastores':
+      return <Pastores s={s} />;
+    case 'ias':
+      return <Ias s={s} />;
+    case 'resumo':
+      return <Resumo s={s} />;
+  }
+}
+
 /* ---------- Tela ---------- */
 
-export function SermaoTela({ id, aba }: { id: string; aba: AbaId }) {
+/** Conteúdo de um sermão (o que desliza ao trocar de sermão). */
+function Conteudo({ s, aba }: { s: Sermao; aba: AbaId }) {
   const t = useT();
-  const atual = SERMOES.findIndex((x) => x.id === id);
-  const s = SERMOES[atual];
+  const atual = SERMOES.indexOf(s);
   const ant = SERMOES[atual - 1];
   const prox = SERMOES[atual + 1];
   const sp = placar(s.sp);
   const cl = placar(s.cl);
+  const titulo = useRef<HTMLHeadingElement>(null);
+  useFocoAoEntrar(titulo);
+
+  return (
+    <>
+      <header className="cab">
+        <p className="cab-texto">{s.texto}</p>
+        <h1 ref={titulo} tabIndex={-1} className="serif cab-nome">
+          {s.nome}
+        </h1>
+        <p className="cab-titulo">
+          <em>{s.titulo}</em>
+          {TITULO_DESCRITIVO.has(s.id) && <span className="descritivo"> (título descritivo)</span>}
+        </p>
+      </header>
+
+      <div className="aneis">
+        <Anel voz="sp" {...sp} />
+        <Anel voz="cl" {...cl} />
+      </div>
+
+      {sp.max === 55 && (
+        <p className="faixa">Gravação começou ~5 min depois: Introdução e D.C. não gravados. Nota sobre 55.</p>
+      )}
+
+      <Abas s={s} aba={aba} />
+
+      {/* Troca de aba: só um fade de entrada curto (sem esperar a saída da aba anterior). */}
+      <motion.section
+        key={aba}
+        id="painel"
+        role="tabpanel"
+        aria-labelledby={`aba-${aba}`}
+        data-aba={aba}
+        className="painel"
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={t(0.18)}
+      >
+        <Painel s={s} aba={aba} />
+      </motion.section>
+
+      <footer className="rodape-sermao">
+        {ant ? (
+          <button type="button" className="link" onClick={() => ir(`#/sermao/${ant.id}/${aba}`)}>
+            ‹ anterior · {ant.nome}
+          </button>
+        ) : (
+          <span />
+        )}
+        {prox ? (
+          <button type="button" className="link" onClick={() => ir(`#/sermao/${prox.id}/${aba}`)}>
+            {prox.nome} · próximo ›
+          </button>
+        ) : (
+          <span />
+        )}
+      </footer>
+    </>
+  );
+}
+
+const topo = () => window.scrollTo?.(0, 0);
+
+export function SermaoTela({ id, aba, dir }: { id: string; aba: AbaId; dir: number }) {
+  const reduce = useReducedMotion();
+  const atual = SERMOES.findIndex((x) => x.id === id);
+  const s = SERMOES[atual];
+  const ant = SERMOES[atual - 1];
+  const prox = SERMOES[atual + 1];
   const toque = useRef<{ x: number; y: number } | null>(null);
 
   useEffect(() => {
     const tecla = (e: KeyboardEvent) => {
-      if (e.altKey || e.ctrlKey || e.metaKey || e.defaultPrevented) return;
+      if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey || e.defaultPrevented) return;
       if (document.querySelector('[role="dialog"]')) return;
+      const alvo = e.target as HTMLElement | null;
+      if (alvo?.closest?.('input, textarea, select, [contenteditable="true"]')) return;
       if (e.key === 'ArrowLeft' && ant) ir(`#/sermao/${ant.id}/${aba}`);
       else if (e.key === 'ArrowRight' && prox) ir(`#/sermao/${prox.id}/${aba}`);
       else if (e.key === 'Escape') ir('#/');
@@ -397,18 +560,21 @@ export function SermaoTela({ id, aba }: { id: string; aba: AbaId }) {
     return () => window.removeEventListener('keydown', tecla);
   }, [s, ant, prox, aba]);
 
-  const PAINEIS: Record<AbaId, ReactNode> = {
-    sintese: <Sintese s={s} />,
-    notas: <Notas s={s} />,
-    pastores: <Pastores s={s} />,
-    ias: <Ias s={s} />,
-    resumo: <Resumo s={s} />,
-  };
+  const dx = reduce ? 0 : 40;
 
   return (
     <div
       className="tela-sermao"
-      onTouchStart={(e) => (toque.current = { x: e.touches[0].clientX, y: e.touches[0].clientY })}
+      onTouchStart={(e) => {
+        const alvo = e.target as HTMLElement;
+        // sem swipe com vários dedos nem sobre fileiras que rolam na horizontal (pílulas, abas)
+        if (e.touches.length !== 1 || alvo.closest('.pilulas, .abas')) {
+          toque.current = null;
+          return;
+        }
+        toque.current = { x: e.touches[0].clientX, y: e.touches[0].clientY };
+      }}
+      onTouchCancel={() => (toque.current = null)}
       onTouchEnd={(e) => {
         const ini = toque.current;
         toque.current = null;
@@ -421,80 +587,27 @@ export function SermaoTela({ id, aba }: { id: string; aba: AbaId }) {
       }}
     >
       <Nav atual={atual} aba={aba} />
-      <main className="pagina sermao">
-        <header className="cab">
-          <p className="cab-texto">{s.texto}</p>
-          <h1 className="serif cab-nome">{s.nome}</h1>
-          <p className="cab-titulo">
-            <em>{s.titulo}</em>
-            {TITULO_DESCRITIVO.has(s.id) && <span className="descritivo"> (título descritivo)</span>}
-          </p>
-        </header>
-
-        <div className="aneis">
-          <Anel voz="sp" {...sp} />
-          <Anel voz="cl" {...cl} />
-        </div>
-
-        {sp.max === 55 && (
-          <p className="faixa">
-            Gravação começou ~5 min depois: Introdução e D.C. não gravados. Nota sobre 55.
-          </p>
-        )}
-
-        <div className="abas" role="tablist" aria-label="Abas do sermão">
-          {ABAS.map((a) => (
-            <button
-              key={a.id}
-              type="button"
-              role="tab"
-              id={`aba-${a.id}`}
-              aria-selected={a.id === aba}
-              aria-controls="painel"
-              tabIndex={a.id === aba ? 0 : -1}
-              className={`aba${a.id === aba ? ' atual' : ''}`}
-              onClick={() => ir(`#/sermao/${s.id}/${a.id}`)}
-            >
-              {a.nome}
-              {a.id === aba && <motion.span layoutId="sublinhado" className="sublinhado" transition={t(0.3)} />}
-            </button>
-          ))}
-        </div>
-
-        <AnimatePresence mode="wait" initial={false}>
-          <motion.section
-            key={aba}
-            id="painel"
-            role="tabpanel"
-            aria-labelledby={`aba-${aba}`}
-            data-aba={aba}
-            className="painel"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={t(0.2)}
-          >
-            {PAINEIS[aba]}
-          </motion.section>
-        </AnimatePresence>
-
-        <footer className="rodape-sermao">
-          {ant ? (
-            <button type="button" className="link" onClick={() => ir(`#/sermao/${ant.id}/${aba}`)}>
-              ‹ anterior · {ant.nome}
-            </button>
-          ) : (
-            <span />
-          )}
-          {prox ? (
-            <button type="button" className="link" onClick={() => ir(`#/sermao/${prox.id}/${aba}`)}>
-              {prox.nome} · próximo ›
-            </button>
-          ) : (
-            <span />
-          )}
-        </footer>
-      </main>
+      <AnimatePresence mode="wait" custom={dir} initial={false} onExitComplete={topo}>
+        <motion.main
+          key={s.id}
+          className="pagina sermao"
+          custom={dir}
+          variants={{
+            entra: (d: number) => ({ x: d * dx, opacity: 0 }),
+            fica: { x: 0, opacity: 1, transition: reduce ? { duration: 0 } : { duration: 0.28, ease: EASE } },
+            sai: (d: number) => ({
+              x: (-d * dx) / 2,
+              opacity: 0,
+              transition: reduce ? { duration: 0 } : { duration: 0.14, ease: 'easeIn' },
+            }),
+          }}
+          initial="entra"
+          animate="fica"
+          exit="sai"
+        >
+          <Conteudo s={s} aba={aba} />
+        </motion.main>
+      </AnimatePresence>
     </div>
   );
 }
