@@ -19,3 +19,9 @@
 - `npm run build`: extract ok (notas conferidas), `tsc` ok, Vite ok, check-dist ok. `dist-final/index.html` é um arquivo único de cerca de 383 KB.
 - `npm test` (jsdom, `scripts/smoke.mjs`): **176 verificações ok, 0 falhas**. O teste percorre as 25 rotas sermão×aba e a noite. Confere que não há "meu sermão", "pregador não identificado" nem "ia te dar"; que a aba Pastores não tem `x/y`, `%` ou nota; que Ramon mostra "não gravado", "/55", a faixa, "12/15 · D.C. não gravado", a barra tracejada e nenhum `0/x`. Confere ainda: ranking Marcos 86,3 · Widdemberg 76,3 · Matheus 75,6 · Leandro 72,5 · Ramon 68,2 (com e sem animação), hover, Como ler, justificativas, "divergem", Vereditos, "(título descritivo)", teclado e ausência de erros de script.
 - Observação: o jsdom não executa `<script type="module">`, então o teste avalia o script inline depois de carregar o DOM. A aparência não foi conferida num navegador real.
+
+## Fluidez (revisão)
+- Animações só com `transform`/`opacity`: barras com `scaleX`, marcadores com `translateX` sobre uma pista do tamanho da trilha, sublinhado das abas por transform (sem `layoutId`), pontinhos com animação CSS.
+- Contagens (`Contador` em `ui.tsx`) escrevem direto no DOM, sem re-render por quadro.
+- Linha extra do ranking com espaço reservado (sem layout shift no hover). Toque: o mouseenter e o focus emulados são ignorados, para o 1º toque só destacar.
+- Troca de tela: saída de 140 ms + entrada de 280 ms. A navegação de sermões fica fixa e só o conteúdo desliza. A rolagem volta ao topo depois da saída e o foco vai ao título da nova tela.
