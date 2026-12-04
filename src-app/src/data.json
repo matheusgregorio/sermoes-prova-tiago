@@ -1,0 +1,983 @@
+{
+ "blocos": [
+  {
+   "id": "introducao",
+   "nome": "Introdução",
+   "criterios": [
+    "Gancho/ilustração",
+    "Necessidade ou questão",
+    "Direção do sermão",
+    "Ponte para o texto"
+   ]
+  },
+  {
+   "id": "transicao",
+   "nome": "Sentença de transição",
+   "criterios": [
+    "Fidelidade ao texto",
+    "Clareza e concisão",
+    "Palavra-chave",
+    "Formulação memorável"
+   ]
+  },
+  {
+   "id": "exposicao",
+   "nome": "Exposição",
+   "criterios": [
+    "Estrutura e progressão",
+    "Exegese",
+    "Contexto",
+    "Reflexão teológica"
+   ]
+  },
+  {
+   "id": "conclusao",
+   "nome": "Conclusão",
+   "criterios": [
+    "D.C. (Da Capo)",
+    "Cristo e evangelho",
+    "Aplicação ética concreta",
+    "Alcance a quem não crê"
+   ]
+  }
+ ],
+ "sermoes": [
+  {
+   "id": "leandro",
+   "nome": "Leandro",
+   "texto": "Tiago 4.13–17",
+   "titulo": "Coram Deo: diante de Deus",
+   "sp": [
+    4,
+    4,
+    4,
+    3,
+    3,
+    3,
+    2,
+    3,
+    3,
+    3,
+    4,
+    4,
+    3,
+    4,
+    4,
+    4
+   ],
+   "cl": [
+    4,
+    4,
+    5,
+    3,
+    4,
+    4,
+    3,
+    3,
+    4,
+    3,
+    4,
+    4,
+    5,
+    4,
+    3,
+    4
+   ],
+   "sintese": [
+    "Acertou: pergunta clara, aplicação que confronta a própria igreja e o fecho Éden × Getsêmani.",
+    "Perdeu: a transição não vira frase-tese (“ensinos” é palavra genérica) e a exegese fica na superfície.",
+    "Pastores: uma ilustração bastava na introdução; o esboço pedia as seis exortações de Tg 4.11–5.20 e o eco de Amós."
+   ],
+   "resumo": "Lê Tg 4.13–17 como uma pergunta a cada ouvinte: como você tem vivido diante de Deus? Abre com Ivan Ilitch e o rico insensato de Lc 12, divide em três ensinos e termina em dois jardins: Adão no Éden e Cristo no Getsêmani. A palavra final é Tg 4.6–7.",
+   "partes": [
+    "Introdução: dois homens e uma pergunta",
+    "I. A presunção humana (vv. 13–14)",
+    "II. A soberania divina (vv. 15–16)",
+    "III. A responsabilidade humana (v. 17)",
+    "Conclusão: dois jardins"
+   ],
+   "fortes": [
+    "Progresso visível; seguiu as recomendações anteriores e manteve boas proporções.",
+    "Boa administração do tempo; aplicação “arrependam-se” muito boa.",
+    "Ensino ético claro, sobretudo no v. 17.",
+    "Boa apresentação da questão e retorno a ela no fim."
+   ],
+   "melhorar": [
+    "Duas ilustrações na introdução (Tolstói e Lc 12): melhor uma só; Lucas caberia na aplicação final.",
+    "Palavra-chave inconsistente: “ensinos” no anúncio, “exortação” na exposição.",
+    "Sentença de transição sem clareza; exposição um pouco atrás dos outros elementos.",
+    "Talvez retomar no fim a imagem do livro."
+   ],
+   "fecha": [
+    "O esboço deve sair da estrutura do texto e do contexto literário.",
+    "Tg 4.11–5.20 forma seis exortações marcadas por “irmãos”; a de 4.13–17 é a primeira e a mais longa.",
+    "Os dois “escutem” (4.13; 5.1) ecoam Amós, a série da igreja."
+   ],
+   "resp": "Concordou que deveria ter tirado uma das ilustrações.",
+   "conv": [
+    "Transição fraca e palavra-chave “ensinos” fraca, para pastores e IAs.",
+    "Exposição aquém do resto: “um pouco atrás” para os pastores, exegese de superfície para as IAs.",
+    "Aplicação que confronta a própria igreja e retorno à questão: acertos nos três."
+   ],
+   "div": [
+    "Ilustrações: os pastores pediram só uma; Spurgeon e Claude elogiaram as duas."
+   ],
+   "soP": [
+    "As seis exortações de Tg 4.11–5.20 e o eco de Amós nos dois “escutem”."
+   ],
+   "soIA": [
+    "O v. 16 mal acomodado em “soberania divina” e o apelo ao não crente antes de Cristo ser apresentado (Claude)."
+   ],
+   "criterios": [
+    {
+     "bloco": "introducao",
+     "nome": "Gancho/ilustração",
+     "spJust": "Ivan Ilitch e o rico insensato de Lc 12.16–21 formam um par coerente: duas vidas gastas no passageiro. Servem ao tema e voltam na conclusão. Perde um ponto porque Ivan Ilitch é só resumido, sem uma cena concreta que prenda o ouvinte.",
+     "clJust": "Leandro usou duas ilustrações bem escolhidas: *A morte de Ivan Ilitch*, de Tolstói, e o rico insensato de Lc 12.16–21. Os dois homens acumularam bens e só perceberam diante da morte o que tinham deixado de lado. A combinação de romance e parábola funciona. Porém, as duas histórias vêm resumidas em poucas frases. Uma cena concreta do leito de morte de Ivan Ilitch pesaria mais que a sinopse."
+    },
+    {
+     "bloco": "introducao",
+     "nome": "Necessidade ou questão",
+     "spJust": "A pergunta é explícita e chamada de “grande pergunta”: “como você tem vivido a sua vida diante de Deus?”. É ampla demais para o texto, que trata especificamente de planejar o futuro sem Deus; algo como “quem manda no seu amanhã?” prenderia melhor a questão do v. 13.",
+     "clJust": "A pergunta aparece de forma explícita (\"como você tem vivido a sua vida diante de Deus?\") e volta na conclusão. Perde um ponto por ser ampla demais: serviria para quase qualquer texto. Algo como \"quem é o dono do seu amanhã?\" sairia direto do v. 14."
+    },
+    {
+     "bloco": "introducao",
+     "nome": "Direção do sermão",
+     "spJust": "Os três ensinos são anunciados com versículos e repetidos (“presunção humana, soberania divina, responsabilidade humana”), e o ouvinte sabe para onde vai. A segunda repetição sai truncada (“primeiro ensino, 13–14” sem rótulo), mas a direção fica clara.",
+     "clJust": "Ele anuncia os três ensinos com os versículos, repete a divisão e dá o título. O ouvinte não se perde."
+    },
+    {
+     "bloco": "introducao",
+     "nome": "Ponte para o texto",
+     "spJust": "A leitura vem logo no começo, mas não há contexto: nem a ligação com 4.11–12 e 4.1–10, nem quem eram esses comerciantes, nem o “agora” (v. 13) que reaparece em 5.1. Chamar a carta de “Evangelho de Tiago”, duas vezes, é um deslize de gênero que um sermão de prova não deveria deixar passar.",
+     "clJust": "A ligação existe por analogia, porque o rico de Lucas planeja como os comerciantes de Tiago, mas ela não é dita. O sermão passa da parábola para a pergunta e dali para a divisão. Faltou uma frase como \"é exatamente a esse homem que Tiago escreve\"."
+    },
+    {
+     "bloco": "transicao",
+     "nome": "Fidelidade ao texto",
+     "spJust": "A pergunta “como você tem vivido diante de Deus” toca a ideia do texto, mas serviria para quase qualquer passagem de Tiago. A ideia central (planejar sem submeter o futuro a Deus é arrogância e pecado) não aparece formulada como proposição.",
+     "clJust": "A divisão segue o texto (vv. 13–14, 15–16, 17). Há um desajuste pequeno: o v. 16, que trata da jactância, fica sob \"soberania divina\". No desenvolvimento ele funciona como contraste, mas o rótulo só cobre metade do bloco."
+    },
+    {
+     "bloco": "transicao",
+     "nome": "Clareza e concisão",
+     "spJust": "Não há uma sentença de transição propriamente dita: há a pergunta, “com base nisso vamos dividir em três ensinos” e o título. Funciona na fala, mas o ouvinte não sai com uma frase única que resuma o texto.",
+     "clJust": "É curta e foi anunciada duas vezes."
+    },
+    {
+     "bloco": "transicao",
+     "nome": "Palavra-chave",
+     "spJust": "“Ensinos” é genérico e não liga os pontos entre si. A palavra que realmente organiza o sermão é “diante de Deus” (*coram Deo*), mas ela não é usada para costurar as divisões.",
+     "clJust": "\"Ensinos\" organiza as partes, mas é genérica e não diz o que as três têm em comum. O título (provavelmente *Coram Deo*, \"diante de Deus\") já oferecia a palavra-chave, mas não foi ligado às divisões."
+    },
+    {
+     "bloco": "transicao",
+     "nome": "Formulação memorável",
+     "spJust": "O paralelo “presunção humana / soberania divina / responsabilidade humana” tem ritmo e é fácil de lembrar. O título em latim, porém, não é explicado nem retomado, e por isso não fixa.",
+     "clJust": "\"Presunção humana / soberania divina / responsabilidade humana\" tem ritmo e simetria. Mesmo assim, são rótulos de categoria, e não uma frase que responda à pergunta do sermão."
+    },
+    {
+     "bloco": "exposicao",
+     "nome": "Estrutura e progressão",
+     "spJust": "Os pontos seguem a ordem do texto, mas o segundo junta o v. 15 (submissão à soberania) com o v. 16 (arrogância), que pertence logicamente à presunção do primeiro ponto. Na prática, o v. 16 é exposto como continuação do ponto I. As transições entre os pontos são só a leitura do versículo seguinte.",
+     "clJust": "Segue a ordem do texto e avança do diagnóstico (presunção) à correção (\"se Deus quiser\") e daí à cobrança (v. 17). O problema é que o terceiro ponto se mistura com a conclusão. A aplicação à igreja e o apelo ao descrente entram no v. 17, antes de o evangelho ser apresentado."
+    },
+    {
+     "bloco": "exposicao",
+     "nome": "Exegese",
+     "spJust": "A leitura é correta e bem equilibrada: Tiago não condena planejar nem lucrar; “se Deus quiser” não é fórmula mecânica; o v. 17 é pecado de omissão. Faltou trabalhar os termos que o próprio texto oferece: “neblina/vapor” (*atmis*), as “pretensões arrogantes” (*alazoneia*, a fanfarronice do vendedor que se gaba) e o “portanto” do v. 17, que liga o princípio ao caso dos comerciantes.",
+     "clJust": "As observações centrais estão certas. Tiago não condena o planejamento nem o lucro, e sim a presunção. \"Se Deus quiser\" não é fórmula. O v. 17 amplia o assunto para um princípio. Faltou trabalhar o texto por dentro:\n- o \"ouçam agora\" (*age nyn*), que se repete em 5.1;\n- a imagem do vapor (*atmis*);\n- o \"portanto\" do v. 17, que liga o princípio ao que os ouvintes acabaram de ouvir;\n- o pecado de omissão como categoria."
+    },
+    {
+     "bloco": "exposicao",
+     "nome": "Contexto",
+     "spJust": "Bom uso do contexto da carta (Tg 1.9–11, 1.9 e 1.22–25) e do cânon (Pv 27.1, Mt 6.34, Lc 12, Gl 6.14). O eixo redentivo-histórico aparece com força na conclusão, Adão e Cristo. Falta o contexto imediato: 4.11–12 (quem julga) e 5.1–6 (os ricos), que dão o pano de fundo do comerciante.",
+     "clJust": "O sermão costura bem a própria carta: 1.9–11, 1.22–25 e, no final, 4.6–7. Pv 27.1, Mt 6.34 e Gl 6.14 entram bem. Ficou de fora o vizinho imediato, 4.11–12. Quem julga o irmão e quem planeja sem Deus fazem a mesma coisa: ocupam o lugar de Deus."
+    },
+    {
+     "bloco": "exposicao",
+     "nome": "Reflexão teológica",
+     "spJust": "Providência, soberania divina e autonomia humana são articuladas com clareza, e a leitura de “autonomia” como o pecado do Éden dá profundidade ao texto. Poderia ter explicitado como soberania e responsabilidade convivem, já que são os títulos dos pontos II e III.",
+     "clJust": "O par soberania divina e responsabilidade humana está equilibrado. A melhor observação teológica do sermão é o contraste entre gloriar-se em Deus e gloriar-se nas próprias pretensões (1.9 com 4.16, ancorado em Gl 6.14). A providência, porém, é mais afirmada do que explicada."
+    },
+    {
+     "bloco": "conclusao",
+     "nome": "D.C. (Da Capo)",
+     "spJust": "Retoma de fato a pergunta inicial e as duas ilustrações (Ivan Ilitch e o rico insensato). Os três ensinos, porém, não são retomados, e o D.C. fica pela metade.",
+     "clJust": "Retoma a pergunta inicial quase com as mesmas palavras e volta aos dois homens da introdução. Depois responde a eles com outros dois homens, em dois jardins. É o retorno que os mestres cobram: a imagem volta e é resolvida no evangelho."
+    },
+    {
+     "bloco": "conclusao",
+     "nome": "Cristo e evangelho",
+     "spJust": "Os dois jardins são o ponto alto: Adão busca autonomia, e Cristo diz “não se faça a minha vontade”. Há substituição, cruz e ressurreição, e a frase “a cruz de Cristo quebra a nossa autonomia” resume tudo. Faltou ligar em voz alta o “se o Senhor quiser” do v. 15 ao “seja feita a tua vontade” do Getsêmani: a ponte está implícita.",
+     "clJust": "Adão e Cristo, Éden e Getsêmani, obediência até a cruz, substituição e ressurreição: a seção é completa e bem construída. Perde um ponto por uma ligação que não foi dita. \"Pai, se queres\" (Lc 22.42) é a resposta perfeita ao \"se Deus quiser\" do v. 15, mas o sermão não conecta as duas frases."
+    },
+    {
+     "bloco": "conclusao",
+     "nome": "Aplicação ética concreta",
+     "spJust": "Aplicação concreta e corajosa: o exame da última semana (planejou, mas consultou a Deus? leu a palavra?) e a confrontação de uma igreja que se orgulha de ser saudável, reformada e de consumir boa teologia. Está toda concentrada no v. 17; o v. 15 poderia ter recebido uma aplicação prática equivalente (como planejar dizendo “se Deus quiser”).",
+     "clJust": "As perguntas de autoexame (\"em que momento da última semana você considerou a vontade de Deus?\") são fortes. O confronto com o orgulho de ser \"reformado\" é corajoso e específico para essa igreja. Mas a aplicação para no diagnóstico. O sermão não mostra como é planejar uma viagem, um negócio ou uma compra dizendo \"se Deus quiser\", nem diz qual bem o v. 17 cobra."
+    },
+    {
+     "bloco": "conclusao",
+     "nome": "Alcance a quem não crê",
+     "spJust": "Há apelo explícito e compreensível: prestação de contas, “arrependa-se, creia no evangelho”, confiar somente na obra redentora de Cristo e um alerta contra a falsa segurança religiosa. Algumas expressões internas (“reformados”, “igreja saudável”) pressupõem um ouvinte de dentro.",
+     "clJust": "O apelo ao visitante é explícito: arrependa-se, creia, cuidado com a falsa segurança religiosa. Só que ele vem antes da seção sobre Cristo, e o descrente ouve \"creia no evangelho\" antes de ouvir qual é o evangelho. A frase \"o evangelho é para aqueles que confiam em Deus\" também é imprecisa, a não ser que seja erro da transcrição: o evangelho chama justamente quem ainda não confia."
+    }
+   ],
+   "vereditos": {
+    "sp": "O sermão tem uma pergunta clara, aplicação corajosa à própria igreja e um final cristológico muito bem achado: Éden contra Getsêmani, autonomia contra “não a minha vontade”. As perdas estão na sentença de transição, que nunca vira uma frase-tese, e no segundo ponto, cujo rótulo (“soberania divina”) não cobre o v. 16. O D.C. retoma a pergunta, mas não os três ensinos.",
+    "cl": "um sermão fiel ao texto, com introdução e conclusão bem casadas e um final centrado em Cristo forte, que perde pontos pela exegese de superfície e por uma transição sem palavra-chave."
+   }
+  },
+  {
+   "id": "marcos",
+   "nome": "Marcos",
+   "texto": "Tiago 5.1–6",
+   "titulo": "Quando a riqueza se torna um senhor",
+   "sp": [
+    5,
+    4,
+    5,
+    4,
+    4,
+    4,
+    4,
+    4,
+    5,
+    4,
+    4,
+    4,
+    3,
+    5,
+    4,
+    5
+   ],
+   "cl": [
+    4,
+    4,
+    5,
+    4,
+    4,
+    5,
+    4,
+    4,
+    4,
+    4,
+    5,
+    5,
+    5,
+    5,
+    3,
+    5
+   ],
+   "sintese": [
+    "Acertou: a tríade riqueza acumulada, retida e esbanjada amarra o texto; Scrooge abre e fecha, e o evangelho chega sem atalho.",
+    "Perdeu: o D.C. não retoma as três dimensões e a exegese não enfrenta quem são os ricos.",
+    "Pastores: Dickens escondeu a pergunta forte; faltou ligar ao Sermão do Monte (dois senhores) e explicitar Cristo."
+   ],
+   "resumo": "Lê Tg 5.1–6 como denúncia profética: “um desejo de possuir acaba nos possuindo”. Abre com Um conto de Natal, de Dickens, apresenta três dimensões (acumulada, retida, esbanjada), volta a Scrooge e pergunta se as boas obras bastam. A resposta passa por Lc 16 e 2Co 8.9 e chega a Cristo, o Justo condenado.",
+   "partes": [
+    "Introdução: o contexto e Scrooge",
+    "I. A riqueza acumulada (vv. 1–3)",
+    "II. A riqueza retida (v. 4)",
+    "III. A riqueza esbanjada (vv. 5–6)",
+    "De volta a Scrooge: as boas obras bastam?",
+    "Conclusão: o Justo que se entregou"
+   ],
+   "fortes": [
+    "Sentença de transição clara e palavra-chave “dimensões” consistente.",
+    "Ensinos éticos fortes (riqueza, coração); boas conexões com a igreja e o Natal.",
+    "Pergunta inicial muito forte: “o desejo de possuir acaba nos possuindo”.",
+    "Ótimo uso do tempo e contexto literário bem situado."
+   ],
+   "melhorar": [
+    "A pergunta era melhor que a ilustração de Dickens, que sobrou e “escondeu o ouro”.",
+    "Preso ao esboço justamente nas ilustrações.",
+    "Evangelho mais explícito no final: Cristo é a resposta à pergunta."
+   ],
+   "fecha": [
+    "Faltou reflexão teológica: ligar ao Sermão do Monte (“não podeis servir a dois senhores”), no tema da alma dividida.",
+    "O “segundo escutem” (5.1) é dirigido aos ricos."
+   ],
+   "resp": "Priorizou o tempo e perdeu outros elementos; vai aplicar.",
+   "conv": [
+    "Transição clara, palavra-chave “dimensões” e contexto bem situado."
+   ],
+   "div": [
+    "Dickens: os pastores acharam que sobrou; as duas IAs o têm como a melhor ilustração da noite.",
+    "Evangelho: os pastores queriam Cristo mais explícito; as IAs deram 5/5."
+   ],
+   "soP": [
+    "A ligação com o Sermão do Monte (dois senhores) e o “segundo escutem” dirigido aos ricos."
+   ],
+   "soIA": [
+    "Quem são os ricos de 5.1–6 e o D.C. que não retoma as três dimensões."
+   ],
+   "criterios": [
+    {
+     "bloco": "introducao",
+     "nome": "Gancho/ilustração",
+     "spJust": "*Um conto de Natal* encaixa no tema, na época histórica (Revolução Industrial, exploração do trabalhador) e no calendário (dezembro). O detalhe das “prisões e casas de trabalho” mostra a indiferença de Scrooge, e a história volta para conduzir ao evangelho.",
+     "clJust": "Scrooge foi uma ótima escolha. A história é conhecida, combina com a época do Natal e vem do mesmo cenário de exploração de trabalhadores que Tiago denuncia. A resposta sobre as \"prisões e casas de trabalho\" deixa a avareza concreta. O problema é a posição: a ilustração só chega depois do contexto histórico e da recapitulação da série, então perde força como gancho."
+    },
+    {
+     "bloco": "introducao",
+     "nome": "Necessidade ou questão",
+     "spJust": "A pergunta é explícita e desloca o problema dos ricos de lá para o ouvinte: é preciso ser rico como Scrooge para o dinheiro reinar no coração? Perde um ponto porque a formulação, ao menos na transcrição, sai embolada e não é repetida com a mesma forma.",
+     "clJust": "A pergunta é boa e já responde à objeção que o ouvinte provavelmente faria: será que é preciso ser rico como Scrooge para deixar o dinheiro reinar no coração? A frase \"o desejo de possuir acaba nos possuindo\" mostra a necessidade. Ainda assim, são duas formulações disputando o mesmo lugar, e a pergunta aparece tarde."
+    },
+    {
+     "bloco": "introducao",
+     "nome": "Direção do sermão",
+     "spJust": "Tema anunciado (“Quando a riqueza se torna um senhor”), três dimensões com versículos e a repetição “acumulada, retida e esbanjada”: o ouvinte sabe exatamente para onde vai.",
+     "clJust": "O tema (\"Quando a riqueza se torna um senhor\") e as três dimensões são anunciados com os versículos e logo resumidos."
+    },
+    {
+     "bloco": "introducao",
+     "nome": "Ponte para o texto",
+     "spJust": "Boa ponte histórica (trabalhadores de diária, um dia de salário retido como fome) e literária (cap. 2, fim do cap. 4, denúncia e consolo no cap. 5). Faltou dizer a quem Tiago se dirige: ricos de fora da igreja, num oráculo à maneira dos profetas, ou membros?",
+     "clJust": "O contexto é muito útil: o diarista que perde um dia de salário fica sem comida, e o caminho de Tg 2 para 4.13–17 e depois para 5.1–6 situa a perícope na carta. Só que essa ponte é feita antes da ilustração. Depois de Scrooge, a volta ao texto depende apenas do enunciado do tema. A introdução também promete que Tiago \"consola os oprimidos\", e isso não reaparece no sermão."
+    },
+    {
+     "bloco": "transicao",
+     "nome": "Fidelidade ao texto",
+     "spJust": "“Três dimensões do pecado relacionado à riqueza” resume bem os vv. 1–6. O juízo iminente, que é o tom dominante do texto (“chorem, lamentem”), fica de fora da formulação e aparece só nos pontos.",
+     "clJust": "As divisões seguem os blocos do texto (vv. 1–3, 4, 5–6). O ponto frágil é o v. 6: condenar e matar o justo é opressão, não desperdício, e encaixa mal em \"esbanjada\"."
+    },
+    {
+     "bloco": "transicao",
+     "nome": "Clareza e concisão",
+     "spJust": "Compreensível na primeira escuta. Ainda assim, são duas peças, o tema-título e a frase das três dimensões, e não uma sentença única.",
+     "clJust": "A transição é curta, traz os versículos e se resume em três palavras."
+    },
+    {
+     "bloco": "transicao",
+     "nome": "Palavra-chave",
+     "spJust": "“Riqueza”, qualificada por três particípios paralelos, organiza e liga os pontos com eficiência. O “senhor” do título poderia ser a palavra que costura tudo, mas não volta nas divisões.",
+     "clJust": "\"Dimensões\" organiza bem, mas é uma palavra abstrata e não carrega a imagem do título. As divisões falam da riqueza, não do senhorio dela."
+    },
+    {
+     "bloco": "transicao",
+     "nome": "Formulação memorável",
+     "spJust": "“Acumulada, retida e esbanjada” fixa, e “um desejo de possuir acaba nos possuindo” é frase de efeito que serve ao conteúdo.",
+     "clJust": "\"Acumulada, retida e esbanjada\" tem paralelismo e ritmo. Ligada ao \"senhor\" do título, ficaria exemplar."
+    },
+    {
+     "bloco": "exposicao",
+     "nome": "Estrutura e progressão",
+     "spJust": "Os pontos decorrem da divisão, e as transições são lógicas e explícitas: “Tiago denuncia também aquilo que injustamente deixava de entregar” e “Mas o que faziam com os recursos que acumulavam e retinham?”. A progressão acumular, reter, esbanjar segue o próprio texto.",
+     "clJust": "A sequência acumular, reter e esbanjar é lógica, e as passagens entre os pontos são bem costuradas, como em \"o que faziam com os recursos que acumulavam e retinham?\". Os pontos 1 e 2 terminam em aplicação. O ponto 3 termina numa síntese genérica, sem aplicação própria."
+    },
+    {
+     "bloco": "exposicao",
+     "nome": "Exegese",
+     "spJust": "Boas leituras: “últimos dias” como era inaugurada, o salário que clama como personificação, “engordar em dia de matança” como o animal no abatedouro, o uso dos tribunais no v. 6 e a ressalva de que riqueza não é pecado em si. Faltou explicar “Senhor dos Exércitos” (*Sabaoth*: o Deus guerreiro está do lado do trabalhador), e o v. 6 recebeu pouco espaço.",
+     "clJust": "Há bons achados: o tom profético do chamado ao choro, a ferrugem como testemunha, os \"últimos dias\" como o tempo entre as duas vindas, o salário que clama, o \"dia de matança\" e a leitura de que o v. 6 envolve o uso dos tribunais. Ficam de fora três coisas. \"Senhor dos Exércitos\" é citado, mas não explicado; logo o Deus dos exércitos se apresenta como defensor de quem não tem defesa. O fogo que devora a carne (v. 3) não é comentado. E não se discute quem são esses ricos, se estão dentro ou fora da igreja, embora a aplicação dependa disso."
+    },
+    {
+     "bloco": "exposicao",
+     "nome": "Contexto",
+     "spJust": "Rico em contexto canônico: Dt 24, Êx 3, Amós, Mt 6, Lc 16, Jó em Tg 5.11 e, na conclusão, 2Co 8.9 e Ef 2. Fica em aberto o contexto imediato que o próprio texto pede: a relação com os comerciantes de 4.13–17 (o mesmo “agora”) e com o consolo de 5.7 (“portanto, sejam pacientes”), que mostra para quem o oráculo foi escrito.",
+     "clJust": "É o ponto mais forte. O sermão reúne o cenário social, o fluxo da carta, os profetas, Dt 24, Êx 3, Mt 6, Lc 16, Jó em Tg 5.11 e, ao que tudo indica, Amós, o que liga o texto à série que a igreja está ouvindo."
+    },
+    {
+     "bloco": "exposicao",
+     "nome": "Reflexão teológica",
+     "spJust": "Articula idolatria (“ocupar o lugar que pertence somente a Deus”), juízo, escatologia inaugurada e justiça de Deus. A virada de Scrooge contra o moralismo, quando boas obras não satisfazem a justiça divina, é teologia de primeira, embora fique mais na conclusão que na exposição.",
+     "clJust": "O sermão distingue possuir riqueza de idolatrá-la e usa o \"já e ainda não\" para chamar ao arrependimento. Mostra Deus ouvindo o clamor do oprimido e chega à raiz do problema: um coração que quer viver independentemente de Deus."
+    },
+    {
+     "bloco": "conclusao",
+     "nome": "D.C. (Da Capo)",
+     "spJust": "Retoma o tema (“quando Cristo é o Senhor, as riquezas deixam de governar”) e a pergunta inicial (“aquilo que devemos servir tem nos dominado?”). As três dimensões, porém, não são repetidas: os pontos ficam implícitos.",
+     "clJust": "O sermão volta aos três fantasmas e usa a própria história para abrir um problema que só o evangelho resolve: o Scrooge transformado talvez tivesse um funeral melhor, mas boas obras não satisfazem a justiça de Deus. O fechamento também retoma a pergunta e o título: \"quando Cristo é o Senhor… as riquezas deixam de governar\"."
+    },
+    {
+     "bloco": "conclusao",
+     "nome": "Cristo e evangelho",
+     "spJust": "Exemplar. Dois caminhos convergem: 2Co 8.9 (o rico que se fez pobre, contra os ricos que acumulam) e “o justo” do v. 6 como eco de Cristo. O pregador tem o cuidado de dizer que, no contexto, o justo são os inocentes oprimidos. Há substituição, ressurreição e graça contra obras.",
+     "clJust": "Estão lá 2 Co 8.9, o contraste entre os ricos que acumulam e o Cristo que se humilha, o \"justo\" do v. 6 como ponte cuidadosa para Cristo (com a ressalva do sentido original), a substituição, a ressurreição e Ef 2.8–10."
+    },
+    {
+     "bloco": "conclusao",
+     "nome": "Aplicação ética concreta",
+     "spJust": "Concreta e equilibrada: trabalhar, economizar e guardar não é pecado; confiar no que se guardou, sim. Pede integridade antes do interesse próprio, olhar o próximo como alguém a amar e contribuir com a igreja local. O v. 4 pedia uma aplicação mais direta (quem paga alguém: diarista, prestador de serviço, funcionário).",
+     "clJust": "Há direção: não confiar no que se guarda, examinar a própria integridade, servir ao próximo, contribuir com a igreja local. Falta uma cena concreta. O v. 4 praticamente pede exemplos: a diarista paga no mesmo dia, o fornecedor que não fica esperando 90 dias, a brecha jurídica usada para não pagar o que se deve."
+    },
+    {
+     "bloco": "conclusao",
+     "nome": "Alcance a quem não crê",
+     "spJust": "Convite claro e completo, em linguagem comum: o dia do juízo, a inutilidade do que se acumulou, “não espere até que seja tarde demais; arrependa-se, abandone as falsas seguranças e confie em Jesus Cristo”. Scrooge e o Natal dão ao não cristão uma porta de entrada conhecida.",
+     "clJust": "O apelo é direto, chama ao arrependimento e à fé e se distingue claramente da palavra aos crentes."
+    }
+   ],
+   "vereditos": {
+    "sp": "É o sermão mais bem construído da noite. Scrooge abre, organiza e fecha a mensagem, a tríade “acumulada, retida, esbanjada” amarra o texto, e a passagem da história de Dickens para a pergunta “boas obras bastam?” leva ao evangelho sem atalho. As perdas estão no D.C., que retoma o tema mas não os três pontos, e numa exegese que não enfrenta a questão de quem são esses ricos nem explica “Senhor dos Exércitos”.",
+    "cl": "é um sermão bem estruturado e teologicamente maduro, com um D.C. exemplar; a maior lacuna é a aplicação ética concreta que o próprio texto pede."
+   }
+  },
+  {
+   "id": "matheus",
+   "nome": "Matheus",
+   "texto": "Tiago 5.7–11",
+   "titulo": "Quando a promessa demora: três exortações à paciência",
+   "sp": [
+    4,
+    5,
+    3,
+    4,
+    4,
+    3,
+    4,
+    3,
+    4,
+    3,
+    5,
+    4,
+    2,
+    3,
+    4,
+    2
+   ],
+   "cl": [
+    4,
+    5,
+    4,
+    5,
+    5,
+    4,
+    4,
+    3,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    3,
+    3
+   ],
+   "sintese": [
+    "Acertou: a pergunta mais bem formulada da noite e o v. 9 lido como paciência coletiva da igreja.",
+    "Perdeu: a conclusão, em que o D.C. retoma só a canção, Cristo aparece mais como exemplo e o apelo não chama à fé.",
+    "Pastores: conclusão muito boa; o ponto que faltou foi Jó em 5.11, perseverança (hypomonē) e não paciência."
+   ],
+   "resumo": "Parte do problema do tempo: o que fazer quando a promessa demora? A resposta de Tiago é a paciência, em três exortações: à paciência (vv. 7–8), contra as queixas (v. 9) e aos exemplos (vv. 10–11). O evangelho vem na paciência de Cristo (Hb 12.1–3), e a canção do início volta no fim.",
+   "partes": [
+    "Introdução: o tempo e a promessa",
+    "I. Exortação à paciência (vv. 7–8)",
+    "II. Exortação contra as queixas (v. 9)",
+    "III. Exortação aos exemplos (vv. 10–11)",
+    "O evangelho: a paciência de Cristo",
+    "Conclusão e apelo"
+   ],
+   "fortes": [
+    "“Excelente sanduíche”: canção no início e no fim.",
+    "Introdução excelente, que põe a igreja rápido na cena; ótimo uso do contexto.",
+    "Evangelho bem visitado; conclusão e aplicações pastorais muito boas.",
+    "Boa presença e voz; “atingiu o tom do pregador”."
+   ],
+   "melhorar": [
+    "Transição da 2ª para a 3ª exortação pouco clara; “três partes” e depois “três exortações”.",
+    "Contato visual rápido, preso ao esboço.",
+    "Frases fortes pediam exemplos concretos; a energia caiu no final."
+   ],
+   "fecha": [
+    "Ótimo ligar os três “irmãos” à paciência.",
+    "Em 5.11 a palavra sobre Jó é perseverança (hypomonē), não paciência: Jó falou demais a partir do cap. 3 e perseverou até o fim.",
+    "Essa distinção faltou, e não há paralelismo simples entre profetas (paciência) e Jó (perseverança), que retoma Tg 1."
+   ],
+   "resp": "Reconheceu que perdeu o ponto de Jó e vai voltar a ele.",
+   "conv": [
+    "Introdução excelente e ótimo uso do contexto.",
+    "Faltou trabalhar a passagem de paciência para hypomonē, e a transição pesa também para as IAs.",
+    "Exemplos concretos para as frases fortes."
+   ],
+   "div": [
+    "Conclusão: os pastores a acharam muito boa; para as IAs é o bloco mais fraco (D.C. só pela canção, Cristo como exemplo, apelo sem chamado à fé)."
+   ],
+   "soP": [
+    "O argumento de fundo: Jó não foi paciente, foi perseverante."
+   ],
+   "soIA": [
+    "Afirmações ditas como certas sem ressalva (Tiago como “primeiro documento do NT”, ricos “dentro da igreja”)."
+   ],
+   "criterios": [
+    {
+     "bloco": "introducao",
+     "nome": "Gancho/ilustração",
+     "spJust": "A canção, os exemplos do cotidiano (educar filho, cozinhar arroz) e a piada do sermão de prova criam proximidade e levam ao tema; a canção volta no fim. Perde um ponto porque a letra é densa para uma só escuta.",
+     "clJust": "A canção \"Sobre o tempo\", do pr. Paulo Nazaré, dá o tom. Os exemplos do dia a dia (educar o filho, cozinhar o arroz, entregar um sermão de prova) aproximam o tema do ouvinte, com uma pitada de humor. Perde um ponto porque abre com uma letra abstrata, e não com uma cena. Ouvida uma vez, uma letra é mais difícil de guardar que uma história."
+    },
+    {
+     "bloco": "introducao",
+     "nome": "Necessidade ou questão",
+     "spJust": "Exemplar: “O que fazer quando a promessa demora demais?” é explícita, nasce da situação dos leitores (o “limbo” entre promessa e cumprimento, as provações) e é exatamente a pergunta que Tg 5.7–11 responde.",
+     "clJust": "A pergunta é formulada de forma explícita e vira a pergunta do sermão: \"O que fazer quando a promessa demora demais?\". A necessidade também fica clara: entre a promessa e o cumprimento há tempo, e a demora angustia."
+    },
+    {
+     "bloco": "introducao",
+     "nome": "Direção do sermão",
+     "spJust": "As três exortações são anunciadas e repetidas, mas com faixas de versículos trocadas: o segundo ponto aparece como v. 9 e depois como vv. 9–10, e o terceiro como vv. 9–10 e depois como vv. 10–11. Se não for erro da transcrição, o ouvinte fica sem saber onde cada ponto começa.",
+     "clJust": "Fica claro para onde o sermão vai: a igreja precisa fortalecer a paciência, e Tiago faz isso com exortações. Falta uma frase-tese que já responda à pergunta."
+    },
+    {
+     "bloco": "introducao",
+     "nome": "Ponte para o texto",
+     "spJust": "Boa ponte teológica (a promessa de Jesus, irmão de Tiago, e a espera dos leitores) e uso do “portanto” para ligar o texto a 5.1–6. O contexto histórico concreto da espera não é dado: quem eram esses leitores e que provações enfrentavam.",
+     "clJust": "\"O que o tempo tem a ver com Tiago? Absolutamente tudo\" é uma ótima virada. Jesus, irmão de Tiago, prometeu voltar, e os leitores estão \"no limbo\", sob provações. A ponte sai do ouvinte de hoje e chega ao leitor original sem esforço."
+    },
+    {
+     "bloco": "transicao",
+     "nome": "Fidelidade ao texto",
+     "spJust": "“A igreja precisa fortalecer a paciência quando a promessa demora” é fiel aos vv. 7–11. O “fortaleçam o coração” do v. 8 e a vinda do Senhor como fundamento ficam implícitos.",
+     "clJust": "As três divisões seguem os três imperativos da perícope: sejam pacientes e fortaleçam o coração (vv. 7–8), não se queixem (v. 9) e tomem como exemplo (vv. 10–11)."
+    },
+    {
+     "bloco": "transicao",
+     "nome": "Clareza e concisão",
+     "spJust": "A ideia aparece espalhada em três frases (“precisa fortalecer algo que se perde… a paciência”, “Tiago fará isso retomando… as exortações”, “três exortações”). Funciona, mas não há uma sentença que o ouvinte possa repetir.",
+     "clJust": "É anunciada duas vezes e é fácil de acompanhar. Na primeira enumeração os versículos se embaralham: o terceiro ponto aparece como vv. 9–10. Pode ser erro da transcrição, mas vale conferir na gravação."
+    },
+    {
+     "bloco": "transicao",
+     "nome": "Palavra-chave",
+     "spJust": "“Exortações” organiza os pontos, e “paciência” atravessa todos (paciência individual, coletiva, exemplar). O rótulo “exortação aos exemplos” é o mais fraco: exorta a quê?",
+     "clJust": "\"Exortação\" amarra os pontos e volta a cada passagem (\"primeira exortação\", \"segunda exortação\"). Mas é uma palavra de forma. A palavra de conteúdo do sermão é \"paciência\", e ela não está nos títulos."
+    },
+    {
+     "bloco": "transicao",
+     "nome": "Formulação memorável",
+     "spJust": "A pergunta da introdução é memorável, mas a divisão não é: “à paciência, contra as queixas, aos exemplos” não tem paralelismo nem fecha com a pergunta.",
+     "clJust": "\"À paciência, contra a queixa, aos exemplos\" funciona, mas não tem paralelismo e não responde à pergunta da introdução."
+    },
+    {
+     "bloco": "exposicao",
+     "nome": "Estrutura e progressão",
+     "spJust": "Os pontos seguem o texto, e as transições são explícitas (“para continuar fortalecendo essa paciência é necessária uma segunda exortação”). O ponto II amarra os três: a queixa é falta de paciência coletiva. O bloco do evangelho entra como um quarto movimento, não preso à divisão.",
+     "clJust": "Cada ponto volta à paciência (\"para continuar fortalecendo essa paciência…\", \"a exortação serve mais uma vez para fortalecer a paciência\"), e isso dá unidade real ao sermão. O terceiro ponto, porém, vira uma sequência de citações longas (Mt 5.10–12, Jó 42.2–6) e fica mais catálogo que argumento."
+    },
+    {
+     "bloco": "exposicao",
+     "nome": "Exegese",
+     "spJust": "Boas observações: o “portanto”, as primeiras e as últimas chuvas, a pergunta pela posição do v. 9 e “consideramos felizes”. Mas o sermão usa “paciência” e “perseverança” sem distinguir *makrothymia* (vv. 7, 8, 10) de *hypomonē* (v. 11, de Jó), justamente a chave do texto, e não trabalha “o fim do Senhor” (v. 11) nem a *parousia*. Três afirmações saem sem ressalva: ricos “dentro da igreja” (debatido), Tiago como “primeiro documento do NT” (provável, não certo) e Jó por trás de 1.2–4 (possível, não demonstrado). E Dt 11 faz do lavrador um modelo de obediência, quando Tiago o usa como modelo de espera.",
+     "clJust": "Há bons achados:\n- o \"portanto\" ligado a 5.1–6;\n- as \"primeiras e últimas chuvas\" levadas a Dt 11.13–15, o que dá ao lavrador um perfil de obediência, e não só de espera;\n- a relação entre paciência e força no v. 8;\n- sobretudo, a pergunta \"o que essa exortação está fazendo precisamente aqui?\" no v. 9.\n\nFicaram de fora a mudança de *makrothymia* (vv. 7, 8, 10) para *hypomonē* (v. 11) e o \"fim que o Senhor lhe deu\", que remete a Jó 42.10–17. O trecho de Jó lido foi o do arrependimento, 42.2–6. A afirmação de que Jó é \"a personagem principal\" de Tg 1.2–4 ficou sem demonstração."
+    },
+    {
+     "bloco": "exposicao",
+     "nome": "Contexto",
+     "spJust": "O mais rico da noite: Dt 11.13–15 explica as primeiras e as últimas chuvas, Tg 4.11–12 explica o v. 9, Mt 5.10–12 e Tg 1.12 explicam “felizes”, Jó 38 e 42 explicam o v. 11, e Hb 11–12 e Jo 14 dão o eixo promessa e cumprimento. Ainda liga com Amós, da série de domingo.",
+     "clJust": "O contexto literário e canônico é bom: 5.1–6, 4.11–12, 1.2–4, 1.12, Mt 5 e 7, Hb 11, e Amós diante de Amazias. Dois pontos pedem cuidado. Dizer que Tiago é \"o primeiro documento escrito do NT\" é uma posição possível, mas debatida, e pede um \"provavelmente\". E os ricos de 5.1–6 são tratados como \"dentro da igreja\", enquanto boa parte dos comentaristas os lê como opressores de fora. Essa leitura deixaria o \"portanto\" ainda mais forte: a igreja oprimida não se vinga, espera o Juiz."
+    },
+    {
+     "bloco": "exposicao",
+     "nome": "Reflexão teológica",
+     "spJust": "Articula escatologia como fundamento da ética (a vinda do Senhor sustenta a paciência), a dimensão eclesial da esperança (“Deus veio salvar um povo”) e a soberania de Deus em Jó. Faltou extrair do v. 11b, “cheio de misericórdia e compaixão”, o caráter de Deus como fundamento da paciência.",
+     "clJust": "A melhor reflexão é a da paciência partilhada. Quando a paciência com a vinda do Senhor enfraquece, a paciência com o irmão também enfraquece, e a queixa revela falta de esperança. Também são boas a frase sobre governos e políticas e a ideia da imitação como ato de amor. Na cruz, porém, o grito de Mt 27.46 é lido só como exemplo de paciência, quando ali o Filho está levando o juízo."
+    },
+    {
+     "bloco": "conclusao",
+     "nome": "D.C. (Da Capo)",
+     "spJust": "A volta à canção fecha a moldura, mas nem a pergunta (“o que fazer quando a promessa demora?”) nem as três exortações são retomadas. Pela calibração, mencionar a ilustração não é D.C.",
+     "clJust": "A canção volta quase literalmente, com o refrão, e fecha o arco. Mas entra depois do apelo, como moldura, e não é resolvida pelo evangelho. A própria letra oferecia a chave: \"*quase* tudo é temporal\". O \"quase\" pedia uma resposta: quem não está sujeito ao tempo é Aquele que prometeu."
+    },
+    {
+     "bloco": "conclusao",
+     "nome": "Cristo e evangelho",
+     "spJust": "Cristo aparece na cruz (Mt 27.46), em Hb 12.1–3 e na promessa de Jo 14, mas sobretudo como exemplo de paciência. A cruz como obra substitutiva, o perdão e a justificação não aparecem. Para o não crente, imitar a paciência de Cristo não é evangelho.",
+     "clJust": "Cristo é explícito e central: a cruz, Hb 12.1–3, Jo 14.1–3, a promessa e o retorno. A lógica, porém, é \"Jesus é o exemplo e Jesus cumpre\". A substituição não aparece."
+    },
+    {
+     "bloco": "conclusao",
+     "nome": "Aplicação ética concreta",
+     "spJust": "As aplicações do corpo são concretas: esperamos a volta de Jesus como a igreja de Tiago? Suportamos o irmão “difícil, chato, inconveniente” sem queixa? Na conclusão, porém, tudo se reduz a “descanse na promessa”.",
+     "clJust": "O primeiro ponto tem perguntas fortes (\"temos vivido como se Jesus voltasse agora?\"), e o segundo é honesto sobre \"gente difícil, chata, inconveniente\". Mas a aplicação final se resume a \"descanse\". O v. 9 pedia algo palpável: como a queixa entre irmãos aparece na prática e o que fazer no lugar dela."
+    },
+    {
+     "bloco": "conclusao",
+     "nome": "Alcance a quem não crê",
+     "spJust": "Há uma palavra direta ao visitante, em linguagem acessível: Cristo entende a dor e voltará como Juiz. Mas não há chamado ao arrependimento e à fé, nem explicação de como estar pronto para esse Juiz. Anunciar o Juiz às portas sem dizer como ser reconciliado com ele deixa o convite incompleto.",
+     "clJust": "Há um apelo direto (\"você que está ouvindo pela primeira vez\") e um convite a olhar para Jesus. Mas quem não crê ouve só consolo. O \"juiz às portas\" não aparece como alerta, e não há chamado ao arrependimento e à fé."
+    }
+   ],
+   "vereditos": {
+    "sp": "A questão é a mais bem formulada da noite (“o que fazer quando a promessa demora demais?”), e o ponto II é exegese de verdade: pergunta por que o v. 9 está ali e responde com a paciência coletiva da igreja. As perdas estão na conclusão. O D.C. retoma só a canção, o evangelho aparece como exemplo de paciência e não como obra que salva, e o apelo ao não crente não chama ao arrependimento nem à fé. Há também afirmações históricas e exegéticas ditas como certas que pediam ressalva.",
+    "cl": "É um sermão fiel e bem amarrado, com uma pergunta clara e um achado forte no v. 9, mas perde na conclusão: Cristo aparece mais como exemplo que como substituto, e a aplicação e o apelo ficam genéricos."
+   }
+  },
+  {
+   "id": "ramon",
+   "nome": "Ramon",
+   "texto": "Tiago 5.13–18",
+   "titulo": "Palavra verdadeira e oração: só Cristo transforma",
+   "sp": [
+    null,
+    null,
+    null,
+    null,
+    3,
+    3,
+    4,
+    4,
+    4,
+    3,
+    4,
+    3,
+    null,
+    5,
+    4,
+    3
+   ],
+   "cl": [
+    null,
+    null,
+    null,
+    null,
+    3,
+    2,
+    3,
+    1,
+    3,
+    3,
+    4,
+    4,
+    null,
+    4,
+    4,
+    4
+   ],
+   "sintese": [
+    "Acertou: contexto denso no v. 12 (Torá e Sermão do Monte), a cruz na conclusão e a imagem do ferreiro.",
+    "Perdeu: vv. 14–15 sem exegese e Jacó, que não está no texto, no lugar de Elias; a Transição tem menos segurança por causa da gravação.",
+    "Pastores: é uma exortação só, a quinta das seis, com o eco de Jó; a introdução, não gravada, terminou cedo."
+   ],
+   "resumo": "O trecho gravado começa no v. 12: “não jurem”, lido à luz do Sermão do Monte e da Lei, com o propósito da veracidade. A segunda exortação é a oração (vv. 13–18), com Elias como exemplo. O sermão volta a Jacó, chega a Cristo na cruz e termina na imagem do ferreiro: só Cristo transforma pecadores em santos.",
+   "partes": [
+    "I. Primeira exortação: não jurem (v. 12)",
+    "II. Segunda exortação: orem (vv. 13–18)",
+    "Conclusão: o ferreiro e as marteladas do evangelho"
+   ],
+   "fortes": [
+    "Bom uso de contextos (Sermão do Monte e outros textos); muitas aplicações prontas.",
+    "Frase marcante de Jesus orando na cruz.",
+    "Ilustração do ferreiro: “podemos ser transformados?”, respondida depois.",
+    "Crescimento visível como mestre."
+   ],
+   "melhorar": [
+    "Introdução rápida demais; sobraram cerca de 2 min.",
+    "Transição sem clareza: anunciou exortação negativa e positiva que não apareceram como marcos.",
+    "Excesso de aplicações escondeu a exegese; Elias (no texto) pouco desenvolvido e mais tempo em Jacó (fora do texto).",
+    "Pouca aplicação a não cristãos."
+   ],
+   "fecha": [
+    "A metáfora da transformação ficou no início e no fim, sem unidade com o texto.",
+    "Não são duas exortações, e sim uma: a quinta das seis de Tiago (“sim, sim; não, não” contra a alma dividida).",
+    "Eco de Jó: ele ora pelos amigos que falaram errado de Deus, e então vem a bênção, como com Elias.",
+    "Ponte com Cristo: no Getsêmani os discípulos não oram; “a maior tentação é não orar”."
+   ],
+   "resp": "",
+   "conv": [
+    "Transição sem sentença clara; Jacó no lugar de Elias; exegese abafada pelas aplicações; pouca aplicação a não cristãos."
+   ],
+   "div": [
+    "A transformação como fio: pastores e Claude a veem sem unidade com o texto; Spurgeon a lista como ponto forte.",
+    "Duas exortações (as IAs) contra uma só, a quinta das seis (pastor que fecha)."
+   ],
+   "soP": [
+    "Introdução rápida demais (não gravada), a quinta das seis, o eco de Jó e o Getsêmani."
+   ],
+   "soIA": [
+    "A promessa de oração sem a vontade de Deus (Tg 4.15; 1Jo 5.14)."
+   ],
+   "criterios": [
+    {
+     "bloco": "introducao",
+     "nome": "Gancho/ilustração",
+     "spJust": "Não gravado.",
+     "clJust": "não gravado."
+    },
+    {
+     "bloco": "introducao",
+     "nome": "Necessidade ou questão",
+     "spJust": "Não gravado. A fala “perguntamos no início: há algo capaz de nos transformar?” sugere a pergunta usada, mas não dá para avaliar (a confirmar).",
+     "clJust": "não gravado."
+    },
+    {
+     "bloco": "introducao",
+     "nome": "Direção do sermão",
+     "spJust": "Não gravado.",
+     "clJust": "não gravado."
+    },
+    {
+     "bloco": "introducao",
+     "nome": "Ponte para o texto",
+     "spJust": "Não gravado.",
+     "clJust": "não gravado."
+    },
+    {
+     "bloco": "transicao",
+     "nome": "Fidelidade ao texto",
+     "spJust": "Do que se ouve, o fio é a transformação: o Jacó enganador (v. 12) e o orante (vv. 13–18) são transformados por Cristo. É uma ponte cristológica criativa, mas nasce do nome de Tiago e do refrão do sermão, não do texto, cuja ideia comum, a palavra do crente diante dos homens (“sim, sim”) e diante de Deus (a oração da fé), fica implícita.",
+     "clJust": "O sermão se organiza em duas \"exortações\", uma negativa (\"não jurem\") e uma positiva (\"orem\"). A segunda é fiel a 5.13–18, cujo fio é a oração em toda circunstância. Mas a primeira está no v. 12, fora do texto anunciado. E a transformação, tema da conclusão, não vem do texto."
+    },
+    {
+     "bloco": "transicao",
+     "nome": "Clareza e concisão",
+     "spJust": "Se havia uma sentença formal, estava na parte não gravada (a confirmar). No trecho ouvido só se distinguem a “primeira exortação” (não jurar) e a “segunda exortação” (orar); a ideia que as une só aparece no fim.",
+     "clJust": "Falta uma frase que diga o que o texto ensina e como ele se divide. O ouvinte só descobre a estrutura no caminho (\"na sua segunda exortação\"). No v. 16, o próprio pregador hesita: \"parece mudar o tema\"."
+    },
+    {
+     "bloco": "transicao",
+     "nome": "Palavra-chave",
+     "spJust": "“Transformar/transformação” atravessa o sermão: o Jacó que “seja transformado”, a luta de Jacó, o evangelho que transforma, o ferreiro e as “marteladas”. Liga as duas exortações.",
+     "clJust": "Na prática, \"exortação\" funciona como palavra-chave. Ela marca a primeira e a segunda divisão e volta em \"a oração é o ponto central que amarra as exortações\". Faltou anunciá-la e mantê-la até o fim."
+    },
+    {
+     "bloco": "transicao",
+     "nome": "Formulação memorável",
+     "spJust": "“Se o ferreiro transforma o ferro, somente Cristo pode nos transformar” e “o Jacó que habita em você” fixam e servem ao conteúdo. São frases de fecho mais que de tese.",
+     "clJust": "Nada no trecho gravado junta as divisões numa frase que o ouvinte leve para casa. As frases fortes (\"uma igreja que não tem vida de oração é uma igreja morta\") estão na exposição, não na transição."
+    },
+    {
+     "bloco": "exposicao",
+     "nome": "Estrutura e progressão",
+     "spJust": "Duas exortações em ordem de texto, com marcas explícitas (“na sua segunda exortação”, “Tiago continua”, “no v. 16 parece mudar o tema”). A parte da oração se alonga com subtemas empilhados (sofrimento, doença, confissão, Elias, Jacó, Cristo), e v. 12 consome boa parte do tempo gravado.",
+     "clJust": "Na parte da oração, a ordem segue o texto: sofrimento e alegria (v. 13), doença (vv. 14–15), confissão mútua (v. 16), Elias (vv. 17–18). O problema é o peso de cada parte. O v. 12 ocupa perto de 40% da exposição gravada. O panorama da oração na carta entra no meio do v. 16 e corta o fluxo. E o Jacó citado no v. 12 só reaparece no fim, ligado a Gn 32."
+    },
+    {
+     "bloco": "exposicao",
+     "nome": "Exegese",
+     "spJust": "Muito boa no v. 12: lê Mt 5, Lv 19.12, Nm 30.2, Dt 23.21 e o terceiro mandamento, e explica o jeitinho. Em 13–16 lê “cantar louvores” como oração e a confissão como reconhecimento, mas os vv. 14–15 (presbíteros, óleo, “a oração da fé salvará”, o condicional do pecado) não são explicados. Não diz se o v. 12 proíbe também o juramento solene ou judicial, e o v. 17 é lido sem notar a ênfase em “mesma natureza que a nossa”.",
+     "clJust": "Há bons achados:\n- o \"acima de tudo\" do v. 12 como sinal de ênfase;\n- o pano de fundo de Lv 19.12, Nm 30.2 e Dt 23.21;\n- confessar como reconhecimento, e não como simples relato;\n- Elias como homem \"semelhante a nós\".\n\nMas os pontos difíceis dos vv. 14–15 passam rápido: por que os presbíteros, o que é ungir com óleo, o que significa \"a oração da fé salvará o enfermo\", como pecado e doença se ligam em \"se houver cometido pecados\". A \"súplica do justo\" (v. 16b) também fica sem explicação. Quem é o justo em Tiago?"
+    },
+    {
+     "bloco": "exposicao",
+     "nome": "Contexto",
+     "spJust": "Liga o v. 12 ao Sermão do Monte e à Torá, a oração a Sl 13 e 98, a carta toda (cap. 1, 2, 3), Elias, Gn 32 e a cruz. Falta situar a seca de Elias (1Rs 17–18) e o ponto em que o v. 12 e o v. 13 se ligam (a palavra do crente).",
+     "clJust": "É o ponto mais forte da exposição. O sermão mostra que Tiago depende do Sermão do Monte (Mt 5.34–37; 6.6). Também liga a oração aos temas da carta inteira: perseverança, sabedoria, fé e obras, língua. Faltou o contexto imediato de 5.7–11. O \"sofrendo\" do v. 13 retoma o sofrimento e a paciência dos profetas (5.10), e essa ligação daria ao v. 13 o seu peso."
+    },
+    {
+     "bloco": "exposicao",
+     "nome": "Reflexão teológica",
+     "spJust": "Boa teologia da oração (centro da vida do crente, comunitária, “só você e o seu Senhor”), do senhorio na confissão e de Cristo como homem de oração abandonado. Perde porque a promessa “tudo o que pedirem, se crerem, receberão” fica sem a ressalva da vontade de Deus, e a frase “ser reformado e não crer em milagres é não crer no poder da oração” simplifica a posição de quem ora por cura, mas não espera que Deus a dê sempre.",
+     "clJust": "Há teologia de verdade aqui:\n- o terceiro mandamento por trás dos juramentos;\n- a correção de que ser reformado não é deixar de crer que Deus cura;\n- a confissão como reconhecimento do senhorio de Cristo;\n- Cristo como o homem de oração perfeito.\n\nPerde um ponto porque não equilibra a promessa de cura. Citar \"tudo o que pedirem crendo, receberão\" sem falar da vontade de Deus deixa sem resposta quem orou e não foi curado."
+    },
+    {
+     "bloco": "conclusao",
+     "nome": "D.C. (Da Capo)",
+     "spJust": "Não avaliado: a conclusão cita uma pergunta e uma imagem (o ferreiro) apresentadas “no início”, que estão na parte não gravada. Não se pode julgar a retomada sem ouvir o que foi dito antes (a confirmar).",
+     "clJust": "não gravado. A conclusão retoma a introdução de forma explícita (\"Perguntamos no início: há algo capaz de nos transformar?\") e volta à imagem do ferreiro. Mas, sem a introdução, não dá para saber se ela fecha o que foi aberto."
+    },
+    {
+     "bloco": "conclusao",
+     "nome": "Cristo e evangelho",
+     "spJust": "Exemplar. Cristo é o homem de oração perfeito, abandonado na cruz em lugar dos pecadores (“o castigo que nós merecíamos”), e por isso temos acesso ao Pai. Evangelho e transformação ficam presos pela imagem do ferreiro e pelo Jacó transformado.",
+     "clJust": "O evangelho é claro e bem dito: o grito de Sl 22.1 na cruz, o abandono que merecíamos caindo sobre Cristo, o acesso ao Pai porque Cristo orou na cruz. Só que o caminho até a cruz passa pelo nome do autor e por Gn 32, e não pelo texto. Elias, o homem \"semelhante a nós\" cuja oração foi ouvida, seria uma ponte natural para Cristo, o justo cuja oração é sempre ouvida."
+    },
+    {
+     "bloco": "conclusao",
+     "nome": "Aplicação ética concreta",
+     "spJust": "Concreta e pastoral: o marido, o amigo e o empregado que “juram” e não cumprem; “ore, nem que seja para dizer que não tem vontade de orar… para despejar toda a sua raiva em Jesus”; confessar uns aos outros. Falta o que fazer com os vv. 14–15, como chamar os presbíteros.",
+     "clJust": "As aplicações do v. 12 são concretas e cortantes: o marido que jura e adultera, o amigo fofoqueiro, o empregado desleal. Na parte da oração, a aplicação tem muita convicção (\"ore nem que seja para despejar toda a sua raiva\"), mas pouca orientação prática. Faltou dizer o que fazer com o v. 14 (chamar os presbíteros) e com o v. 16 (a quem confessar)."
+    },
+    {
+     "bloco": "conclusao",
+     "nome": "Alcance a quem não crê",
+     "spJust": "Há apelo: olhar a Deus por entendimento, arrependimento e transformação, e “não há pecado grande demais que não possa ser lavado”. É curto, e “olhe a Deus por entendimento” é pouco claro para quem não conhece o evangelho. O não crente precisaria de uma frase que explicasse a cruz antes de ser convidado.",
+     "clJust": "O apelo é explícito: quem não conhece o evangelho deve pedir a Deus entendimento, arrependimento e transformação. E nenhum pecado é grande demais para o sangue do Cordeiro. Faltou nomear a fé em Cristo como a resposta, além da oração."
+    }
+   ],
+   "vereditos": {
+    "sp": "O trecho gravado tem exposição histórica de peso no v. 12 (o “jeitinho” dos juramentos, com Torá e Sermão do Monte), um fio claro, a transformação, que amarra juramento, oração, Jacó e Cristo, e um evangelho exemplar na cruz, com a imagem do ferreiro. As perdas estão nos vv. 14–15, que ficam sem exegese (óleo, presbíteros, “oração da fé”), numa promessa de oração sem ressalva e num apelo ao não crente curto. A Introdução e o D.C. não foram gravados e não receberam nota; a sentença de transição pode ter sido dita na parte não gravada, e por isso a nota de Transição reflete só o que se ouve (menor confiança).",
+    "cl": "O sermão tem boa base bíblica e evangelho explícito. Perde força por gastar muito tempo no v. 12, fora do texto, e por apoiar a mensagem da transformação no nome do autor, e não no que o texto ensina sobre a oração."
+   }
+  },
+  {
+   "id": "widdemberg",
+   "nome": "Widdemberg",
+   "texto": "Tiago 5.19–20",
+   "titulo": "Buscar o irmão que se desvia: desvio, restauração e resgate",
+   "sp": [
+    4,
+    5,
+    5,
+    4,
+    4,
+    3,
+    3,
+    3,
+    4,
+    4,
+    4,
+    4,
+    3,
+    5,
+    3,
+    5
+   ],
+   "cl": [
+    4,
+    4,
+    4,
+    3,
+    4,
+    3,
+    4,
+    3,
+    4,
+    3,
+    4,
+    3,
+    5,
+    4,
+    2,
+    5
+   ],
+   "sintese": [
+    "Acertou: pergunta explícita, três realidades com versículos, a ovelha de Lc 15 como moldura e um apelo exemplar ao não crente.",
+    "Perdeu: falta uma tese em uma frase, a aplicação repete o que fazer sem dizer como e o v. 20 não é enfrentado.",
+    "Pastores: elogiaram a aplicação pastoral; pediram fechar o eco de Jó (quem julga o irmão e quem vai buscá-lo)."
+   ],
+   "resumo": "Lê Tg 5.19–20 como a última exortação da carta: o que a igreja faz quando um irmão se afasta? Abre com o pastor que busca a ovelha e divide em três realidades: o desvio (v. 19a), a restauração (v. 19b) e o resgate (v. 20). Chega a Lc 15 (“não é a ovelha que organiza a expedição”) e termina com um apelo ao não crente.",
+   "partes": [
+    "Leitura e introdução: a ovelha e o pastor",
+    "I. O desvio espiritual (v. 19a)",
+    "II. A restauração (v. 19b)",
+    "III. O resgate (v. 20)",
+    "Conclusão e apelo"
+   ],
+   "fortes": [
+    "“Pregação quase chocante”: tom, postura e voz.",
+    "Contexto literário atento, fechando a série de Tiago.",
+    "Abordagem objetiva; aplicações pastorais e cuidadosas.",
+    "Ovelha perdida (Lc 15) e expressões ricas: “anatomia da salvação”, “expedição de volta”."
+   ],
+   "melhorar": [
+    "A oração depois da leitura atrapalhou a transição.",
+    "Mão no bolso por tempo longo; tropeçou no esboço (letra pequena, pouco espaçamento)."
+   ],
+   "fecha": [
+    "Fechar o eco de Jó: ele intercede pelos amigos que o julgaram.",
+    "As seis exortações começam contra quem julga o irmão e terminam chamando os injustiçados a buscar quem os feriu, como o pastor vai atrás da ovelha.",
+    "É também como Deus, ferido por nós, vai buscar o perdido."
+   ],
+   "resp": "Estava mais nervoso com a igreja presente; vai aumentar a letra e o espaçamento das notas.",
+   "conv": [
+    "Contexto da carta como ponto alto, ovelha e Lc 15 como moldura e tom pastoral."
+   ],
+   "div": [
+    "Aplicação: os pastores a acharam pastoral e cuidadosa; para as IAs é o ponto mais fraco (Claude 2/5, Spurgeon 3/5)."
+   ],
+   "soP": [
+    "O eco de Jó deixado em aberto e Deus indo buscar o perdido."
+   ],
+   "soIA": [
+    "As questões do v. 20 (de quem é a alma, Pv 10.12) e “apostasia” sem perseverança dos santos."
+   ],
+   "criterios": [
+    {
+     "bloco": "introducao",
+     "nome": "Gancho/ilustração",
+     "spJust": "O pastor que procura, chama e carrega a ovelha nos ombros é concreto, serve ao tema e volta na parte de Lc 15 e na conclusão. Perde um ponto porque é uma imagem conhecida e Tiago não fala de ovelhas, e só tarde se vê por que ela está ali.",
+     "clJust": "A cena do pastor que sai atrás da ovelha é visual e já prepara a conclusão. Perde um ponto por ser uma imagem bíblica muito conhecida, sem um elemento contemporâneo que a torne inesperada."
+    },
+    {
+     "bloco": "introducao",
+     "nome": "Necessidade ou questão",
+     "spJust": "Exemplar. “Qual deve ser a nossa responsabilidade como igreja e corpo de Cristo quando vemos um irmão se afastando da fé?” é explícita, nasce do texto e é repetida várias vezes.",
+     "clJust": "A pergunta é explícita: qual a nossa responsabilidade quando vemos um irmão se afastando da fé? Aparece duas vezes, a segunda truncada. Faltou torná-la pessoal (\"e se for alguém do seu pequeno grupo?\")."
+    },
+    {
+     "bloco": "introducao",
+     "nome": "Direção do sermão",
+     "spJust": "As três realidades são anunciadas com versículos (desvio, v. 19a; restauração, v. 19b; resgate, v. 20) e repetidas. O ouvinte sabe onde está o tempo todo.",
+     "clJust": "Anuncia três realidades com seus versículos (19a, 19b, 20). Clara, embora as três frases de anúncio tenham formatos diferentes."
+    },
+    {
+     "bloco": "introducao",
+     "nome": "Ponte para o texto",
+     "spJust": "Boa ponte: o fim abrupto da carta, sem saudação, e o fio de perseverança, paciência e oração até aqui, com Jó e o Sermão do Monte. Falta a ligação com 5.13–18, de que o v. 16 é o antecedente imediato, e o contexto dos leitores.",
+     "clJust": "Boa a observação de que Tiago fecha a carta sem saudação, com uma exortação. Mas o contexto da carta (perseverança, Jó, Sermão do Monte) entra em bloco entre o gancho e a pergunta, e a passagem da ovelha para Tiago é abrupta."
+    },
+    {
+     "bloco": "transicao",
+     "nome": "Fidelidade ao texto",
+     "spJust": "“Três realidades que ensinam como a igreja deve agir diante dos que se desviam” resume bem os vv. 19–20. O rótulo “disciplina na igreja” vai além do texto, que fala de uma busca fraterna e não de um processo formal.",
+     "clJust": "\"Três realidades que ensinam como a igreja deve agir diante daqueles que se desviam da verdade\" segue o movimento real do texto: desvio, restauração, resgate. Ressalva: Tiago fala a indivíduos (\"alguém\"), não à igreja como instituição, como o próprio pregador nota depois."
+    },
+    {
+     "bloco": "transicao",
+     "nome": "Clareza e concisão",
+     "spJust": "Há a pergunta e o anúncio da divisão, mas não uma frase-tese que o ouvinte possa repetir. A tese só aparece, de forma implícita, na conclusão (“a igreja possui a responsabilidade muito séria de buscar os que se desviam”).",
+     "clJust": "Há duas proposições concorrentes (\"essa mesma fé também se manifesta na responsabilidade de buscar…\" e a frase das três realidades), e a segunda duplica o complemento (\"daqueles que se desviam da verdade, daqueles que se afastam da fé\")."
+    },
+    {
+     "bloco": "transicao",
+     "nome": "Palavra-chave",
+     "spJust": "“Realidade” liga os pontos, mas é genérica e não diz nada do conteúdo. Desvio, restauração e resgate carregam o sentido, sem um termo que os prenda.",
+     "clJust": "\"Realidades\" é clara e sustenta os três pontos; desvio, restauração e resgate têm bom paralelismo. Os subtítulos quebram o padrão no terceiro: \"o irmão que se perde\", \"o irmão que busca\", \"um pecador que é salvo\"."
+    },
+    {
+     "bloco": "transicao",
+     "nome": "Formulação memorável",
+     "spJust": "A tríade desvio, restauração, resgate é ordenada (problema, responsabilidade, razão), mas abstrata. A imagem do pastor fixa mais que a divisão.",
+     "clJust": "Não há uma frase-tese que o ouvinte leve para casa. A melhor candidata só aparece no meio do ponto 2: \"a verdadeira fé se manifesta na restauração do próximo\"."
+    },
+    {
+     "bloco": "exposicao",
+     "nome": "Estrutura e progressão",
+     "spJust": "Os pontos seguem o texto e a lógica é boa (o problema, a responsabilidade, a razão), com transições explícitas (“Tiago vai para a sua segunda realidade”; “por que Tiago atribui tanta importância à restauração?”). A pergunta se repete tantas vezes que o ritmo estaciona.",
+     "clJust": "Segue a ordem do texto (19a, 19b, 20), com uma boa pergunta de transição antes do terceiro ponto (\"por que Tiago atribui tanta importância à restauração?\"). O ponto 1 se dispersa um pouco entre Hebreus, Tg 1.22 e a \"lei perfeita\"."
+    },
+    {
+     "bloco": "exposicao",
+     "nome": "Exegese",
+     "spJust": "Observa o fim sem saudação, o verbo “converter” como “fazer retornar” e o movimento dos vv. 19–20, e explica “cobrir” (misericórdia e interrupção da trajetória, não esconder). Falta decidir com argumento o que é “morte” (física ou eterna) e de quem são os pecados cobertos. Lê o “homem de mente dividida” como apostasia, o que é uma leitura forte de Tg 1.8, e não nota que “cobrirá uma multidão de pecados” ecoa Pv 10.12.",
+     "clJust": "Acertos: \"converter\" como \"fazer retornar\"; \"morte\" lida à luz de 1.15; \"cobrir pecados\" como interrupção de uma trajetória, não como ocultação. Faltou dizer de quem é a alma salva e de quem são os pecados cobertos, e citar o eco de Pv 10.12 (cf. 1Pe 4.8). Chamar o texto de \"disciplina\" vai além dele, que não descreve um processo formal."
+    },
+    {
+     "bloco": "exposicao",
+     "nome": "Contexto",
+     "spJust": "Muito bom contexto interno da carta (1.15, 1.22, 2.15–16, 4.11, 5.16), Hb 3.12–13 e Lc 15 com a murmuração dos fariseus. Falta o pano de fundo do Antigo Testamento (Pv 10.12; Lv 19.17; Ez 34, as ovelhas dispersas) e um erro de referência (5.19 por 5.9, a confirmar).",
+     "clJust": "Ponto alto: liga a perícope ao homem de mente dividida (1.8), a 1.15, 1.22–25, 2.15–16, 4.11, 5.9 e 5.16, e a Hb 3.12–13. Trata o texto como fecho intencional da carta. Lc 15 é bem escolhido."
+    },
+    {
+     "bloco": "exposicao",
+     "nome": "Reflexão teológica",
+     "spJust": "Articula bem a responsabilidade comunitária, a humildade (“pecadores alcançados pela graça”) e a iniciativa do Pastor na salvação. Fica sem resposta como a restauração se concilia com a perseverança dos santos quando o irmão é descrito como “apostasia”, e quem é afinal o irmão que se desvia.",
+     "clJust": "Boas notas: a igreja como comunidade de pecadores alcançados pela graça, a humildade, o pastor que busca a ovelha. Mas fica aberta a tensão central: o desvio é chamado de \"apostasia\" e o irmão é tido como restaurável, sem relação com a perseverança dos santos nem explicação de como um homem \"salva da morte\" se a salvação é obra de Deus."
+    },
+    {
+     "bloco": "conclusao",
+     "nome": "D.C. (Da Capo)",
+     "spJust": "Retoma de fato a pergunta e a imagem do pastor (“não foi a ovelha que voltou ao aprisco, foi o pastor que foi buscá-la”). As três realidades, porém, não são repetidas como estrutura.",
+     "clJust": "Retoma a ovelha, aprofunda com Lc 15 e chega à melhor frase do sermão: não é a ovelha que organiza a expedição de volta, é o pastor que vai até o abismo. A imagem volta ainda no apelo ao descrente."
+    },
+    {
+     "bloco": "conclusao",
+     "nome": "Cristo e evangelho",
+     "spJust": "Exemplar e orgânico com a abertura: Cristo é o Pastor que busca, levou sobre si os pecados, morreu em nosso lugar e ressuscitou. A igreja é “pecadores alcançados pela graça”, e isso funda a ética da restauração.",
+     "clJust": "Evangelho explícito: o Filho veio buscar e salvar o perdido, levou nossos pecados, morreu e ressuscitou. Faltou ligar a cruz à expressão do próprio texto: a restauração \"cobre uma multidão de pecados\" porque Cristo os cobriu primeiro."
+    },
+    {
+     "bloco": "conclusao",
+     "nome": "Aplicação ética concreta",
+     "spJust": "“Confronta em amor, disciplina com santidade, ora com dependência e busca com misericórdia” é bem dito, mas geral. A pergunta “o que devemos fazer?” é feita muitas vezes e não é respondida com passos (quem vai, como, em particular, o que dizer, o que fazer se não ouvir).",
+     "clJust": "\"Confronta em amor, disciplina com santidade, ora com dependência e busca com misericórdia\" é uma boa síntese, mas abstrata. Não há um passo concreto: quem procurar, como abordar, o que dizer, quando envolver a liderança."
+    },
+    {
+     "bloco": "conclusao",
+     "nome": "Alcance a quem não crê",
+     "spJust": "Exemplar. Dirige-se ao que acha que vive “uma vida boa, que não prejudica ninguém”, mostra o pecado como afastamento da verdade e caminho para a morte, a incapacidade de resolvê-lo por esforço, a cruz e o chamado: “reconheça, arrependa-se e confie em Jesus Cristo”.",
+     "clJust": "Apelo direto e completo: o pecado é sério, todos pecaram, ninguém se salva por esforço próprio, arrependa-se e confie em Cristo. Usa a mesma imagem da ovelha. Detalhe: chama o descrente de \"irmãos\" no apelo."
+    }
+   ],
+   "vereditos": {
+    "sp": "É um sermão limpo e pastoral: pergunta explícita e repetida, divisão em três realidades com versículos, o pastor e a ovelha abrindo e fechando e um Lc 15 muito bem usado (“não é a ovelha que organiza uma expedição”). O apelo ao não crente é um dos melhores da noite, porque enfrenta a objeção “vivo uma vida boa”. As perdas estão na transição, que não vira uma tese em uma frase, e numa aplicação que repete o que fazer sem dizer como. A exegese não discute “salvar da morte”, nem quem é o irmão que se desvia diante da perseverança dos santos.",
+    "cl": "Sermão fiel e bem amarrado, com introdução e conclusão que conversam entre si, que perde pontos na tese pouco memorável, na exegese que contorna as perguntas difíceis do v. 20 e na aplicação genérica."
+   }
+  }
+ ]
+}

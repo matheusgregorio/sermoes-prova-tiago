@@ -1,0 +1,500 @@
+import { ReactNode, useEffect, useRef, useState } from 'react';
+import { AnimatePresence, motion } from 'framer-motion';
+import { ABAS, AbaId, BLOCOS, SERMOES, Sermao, TITULO_DESCRITIVO, placar, placarBloco } from './data';
+import { Anel, Marca, Md, VOZ_NOME, Voz, useT } from './ui';
+import { ir } from './rota';
+
+const VOZES: Voz[] = ['sp', 'cl'];
+
+function Expande({ children, className }: { children: ReactNode; className?: string }) {
+  const t = useT();
+  return (
+    <motion.div
+      className={`expande ${className ?? ''}`}
+      initial={{ height: 0, opacity: 0 }}
+      animate={{ height: 'auto', opacity: 1 }}
+      exit={{ height: 0, opacity: 0 }}
+      transition={t(0.3)}
+    >
+      {children}
+    </motion.div>
+  );
+}
+
+/* ---------- Navegação ---------- */
+
+function Nav({ atual, aba }: { atual: number; aba: AbaId }) {
+  const ant = SERMOES[atual - 1];
+  const prox = SERMOES[atual + 1];
+  return (
+    <nav className="nav" aria-label="Sermões">
+      <div className="nav-in">
+        <button type="button" className="link nav-voltar" onClick={() => ir('#/')}>
+          ← A noite
+        </button>
+        <div className="nav-centro">
+          <button
+            type="button"
+            className="seta"
+            aria-label={ant ? `anterior: ${ant.nome}` : 'anterior'}
+            disabled={!ant}
+            onClick={() => ant && ir(`#/sermao/${ant.id}/${aba}`)}
+          >
+            ‹
+          </button>
+          <ul className="pilulas">
+            {SERMOES.map((s, i) => (
+              <li key={s.id}>
+                <button
+                  type="button"
+                  className={`pilula${i === atual ? ' atual' : ''}`}
+                  aria-current={i === atual ? 'page' : undefined}
+                  onClick={() => ir(`#/sermao/${s.id}/${aba}`)}
+                >
+                  {s.nome}
+                </button>
+              </li>
+            ))}
+          </ul>
+          <button
+            type="button"
+            className="seta"
+            aria-label={prox ? `próximo: ${prox.nome}` : 'próximo'}
+            disabled={!prox}
+            onClick={() => prox && ir(`#/sermao/${prox.id}/${aba}`)}
+          >
+            ›
+          </button>
+        </div>
+      </div>
+    </nav>
+  );
+}
+
+/* ---------- Aba 1: Síntese ---------- */
+
+function Sintese({ s }: { s: Sermao }) {
+  return (
+    <div className="sintese">
+      {s.sintese.map((linha) => {
+        const m = linha.match(/^([^:]+):\s*(.*)$/);
+        const rotulo = m ? m[1] : '';
+        const corpo = m ? m[2] : linha;
+        return (
+          <div className="cartao sintese-linha" key={linha}>
+            <span className="sintese-rotulo">{rotulo}</span>
+            <p>{corpo}</p>
+          </div>
+        );
+      })}
+    </div>
+  );
+}
+
+/* ---------- Aba 2: Notas ---------- */
+
+function MiniBarra({ voz, p }: { voz: Voz; p: { total: number; max: number; pct: number } | null }) {
+  const t = useT();
+  return (
+    <span className="mini">
+      <Marca voz={voz} />
+      <span className="sr">{VOZ_NOME[voz]}</span>
+      <span className={`mini-trilha${p ? '' : ' tracejada'}`}>
+        {p && (
+          <motion.span
+            className={`mini-barra mini-${voz}`}
+            initial={{ width: '0%' }}
+            animate={{ width: `${p.pct}%` }}
+            transition={t(0.5, 0.1)}
+          />
+        )}
+      </span>
+      <span className="mini-num num">{p ? `${p.total}/${p.max}` : 'não gravado'}</span>
+    </span>
+  );
+}
+
+function Pontinhos({ voz, nota }: { voz: Voz; nota: number | null }) {
+  const t = useT();
+  if (nota === null) return <span className="nao-gravado">não gravado</span>;
+  return (
+    <span className="pontinhos" role="img" aria-label={`${VOZ_NOME[voz]} ${nota}/5`}>
+      {[0, 1, 2, 3, 4].map((i) => (
+        <span className="ponto" key={i}>
+          <Marca voz={voz} vazio />
+          {i < nota && (
+            <motion.span
+              className="ponto-cheio"
+              initial={{ opacity: 0, scale: 0.4 }}
+              animate={{ opacity: 1, scale: 1 }}
+              transition={t(0.2, 0.05 + i * 0.06)}
+            >
+              <Marca voz={voz} />
+            </motion.span>
+          )}
+        </span>
+      ))}
+    </span>
+  );
+}
+
+function CriterioLinha({ s, k }: { s: Sermao; k: number }) {
+  const [aberto, setAberto] = useState(false);
+  const c = s.criterios[k];
+  const a = s.sp[k];
+  const b = s.cl[k];
+  const divergem = a !== null && b !== null && Math.abs(a - b) >= 2;
+  const just: Record<Voz, string> = { sp: c.spJust, cl: c.clJust };
+  return (
+    <li className="criterio">
+      <button
+        type="button"
+        className="criterio-linha"
+        aria-expanded={aberto}
+        onClick={() => setAberto((v) => !v)}
+      >
+        <span className="criterio-nome">
+          {c.nome}
+          {divergem && <span className="divergem">divergem</span>}
+        </span>
+        <span className="criterio-vozes">
+          {VOZES.map((v) => (
+            <span className="criterio-voz" key={v}>
+              <Pontinhos voz={v} nota={v === 'sp' ? a : b} />
+            </span>
+          ))}
+        </span>
+      </button>
+      <AnimatePresence initial={false}>
+        {aberto && (
+          <Expande>
+            <div className="duas">
+              {VOZES.map((v) => (
+                <div className={`just just-${v}`} key={v}>
+                  <p className="just-voz">
+                    <Marca voz={v} /> {VOZ_NOME[v]}
+                  </p>
+                  <Md text={just[v]} />
+                </div>
+              ))}
+            </div>
+          </Expande>
+        )}
+      </AnimatePresence>
+    </li>
+  );
+}
+
+function Notas({ s }: { s: Sermao }) {
+  const [abertos, setAbertos] = useState<Record<string, boolean>>({});
+  const [vereditos, setVereditos] = useState(false);
+  return (
+    <div className="notas">
+      {BLOCOS.map((b, bi) => {
+        const ps = placarBloco(s.sp, bi);
+        const pc = placarBloco(s.cl, bi);
+        const dcNaoGravado = b.id === 'conclusao' && s.sp[12] === null;
+        const aberto = !!abertos[b.id];
+        return (
+          <section className="cartao bloco" key={b.id} data-bloco={b.id}>
+            <button
+              type="button"
+              className="bloco-linha"
+              aria-expanded={aberto}
+              onClick={() => setAbertos((o) => ({ ...o, [b.id]: !o[b.id] }))}
+            >
+              <span className="bloco-nome serif">
+                {b.nome}
+                {dcNaoGravado && <span className="nota-lateral"> · D.C. não gravado</span>}
+              </span>
+              <span className="bloco-barras">
+                <MiniBarra voz="sp" p={ps} />
+                <MiniBarra voz="cl" p={pc} />
+              </span>
+              <span className={`chevron${aberto ? ' aberto' : ''}`} aria-hidden="true">
+                ⌄
+              </span>
+            </button>
+            <AnimatePresence initial={false}>
+              {aberto && (
+                <Expande>
+                  <ul className="criterios">
+                    {b.criterios.map((_, ci) => (
+                      <CriterioLinha key={ci} s={s} k={bi * 4 + ci} />
+                    ))}
+                  </ul>
+                </Expande>
+              )}
+            </AnimatePresence>
+          </section>
+        );
+      })}
+      <div className="vereditos-area">
+        <button
+          type="button"
+          className="botao"
+          aria-expanded={vereditos}
+          onClick={() => setVereditos((v) => !v)}
+        >
+          Vereditos
+        </button>
+        <AnimatePresence initial={false}>
+          {vereditos && (
+            <Expande>
+              <div className="duas vereditos">
+                {VOZES.map((v) => (
+                  <div className={`just just-${v}`} key={v}>
+                    <p className="just-voz">
+                      <Marca voz={v} /> {VOZ_NOME[v]}
+                    </p>
+                    <p>{s.vereditos[v]}</p>
+                  </div>
+                ))}
+              </div>
+            </Expande>
+          )}
+        </AnimatePresence>
+      </div>
+    </div>
+  );
+}
+
+/* ---------- Aba 3: Pastores ---------- */
+
+function Pastores({ s }: { s: Sermao }) {
+  return (
+    <div className="pastores">
+      <h2 className="serif aba-titulo">O que os pastores disseram</h2>
+      <p className="aba-sub">sem nota</p>
+      <div className="duas">
+        <div>
+          <h3 className="col-titulo">Pontos fortes</h3>
+          <ul className="citacoes">
+            {s.fortes.map((x) => (
+              <li key={x}>{x}</li>
+            ))}
+          </ul>
+        </div>
+        <div>
+          <h3 className="col-titulo">A melhorar</h3>
+          <ul className="citacoes">
+            {s.melhorar.map((x) => (
+              <li key={x}>{x}</li>
+            ))}
+          </ul>
+        </div>
+      </div>
+      <blockquote className="fecha">
+        <h3 className="col-titulo">Pastor que fecha</h3>
+        {s.fecha.map((x) => (
+          <p className="serif" key={x}>
+            {x}
+          </p>
+        ))}
+      </blockquote>
+      {s.resp && (
+        <p className="resp">
+          <span className="col-titulo">Resposta do pregador</span> {s.resp}
+        </p>
+      )}
+    </div>
+  );
+}
+
+/* ---------- Aba 4: IAs × pastores ---------- */
+
+function Icone({ tipo }: { tipo: 'conv' | 'div' | 'soP' | 'soIA' }) {
+  return (
+    <svg className="icone" width="40" height="16" viewBox="0 0 40 16" aria-hidden="true">
+      {tipo === 'conv' && (
+        <>
+          <line x1="8" y1="8" x2="32" y2="8" className="fio" />
+          <circle cx="8" cy="8" r="4.5" className="f-sp" />
+          <path d="M32 3 L37 8 L32 13 L27 8 Z" className="f-cl" />
+        </>
+      )}
+      {tipo === 'div' && (
+        <>
+          <circle cx="5" cy="8" r="4.5" className="f-sp" />
+          <path d="M35 3 L40 8 L35 13 L30 8 Z" className="f-cl" />
+        </>
+      )}
+      {tipo === 'soP' && <line x1="20" y1="1" x2="20" y2="15" className="fio-pastor" />}
+      {tipo === 'soIA' && (
+        <>
+          <circle cx="13" cy="8" r="4.5" className="f-sp" />
+          <path d="M26 3 L31 8 L26 13 L21 8 Z" className="f-cl" />
+        </>
+      )}
+    </svg>
+  );
+}
+
+function Ias({ s }: { s: Sermao }) {
+  const grupos = [
+    { tipo: 'conv' as const, nome: 'Convergem', itens: s.conv },
+    { tipo: 'div' as const, nome: 'Divergem', itens: s.div },
+    { tipo: 'soP' as const, nome: 'Só os pastores viram', itens: s.soP },
+    { tipo: 'soIA' as const, nome: 'Só as IAs viram', itens: s.soIA },
+  ];
+  return (
+    <div className="ias">
+      {grupos.map((g) => (
+        <section className="grupo" key={g.tipo}>
+          <h3 className="grupo-titulo">
+            <Icone tipo={g.tipo} /> {g.nome}
+          </h3>
+          <ul>
+            {g.itens.map((x) => (
+              <li key={x}>{x}</li>
+            ))}
+          </ul>
+        </section>
+      ))}
+    </div>
+  );
+}
+
+/* ---------- Aba 5: Resumo ---------- */
+
+function Resumo({ s }: { s: Sermao }) {
+  return (
+    <div className="resumo">
+      <p className="resumo-texto">{s.resumo}</p>
+      <ol className="linha-tempo">
+        {s.partes.map((p) => (
+          <li key={p}>{p}</li>
+        ))}
+      </ol>
+    </div>
+  );
+}
+
+/* ---------- Tela ---------- */
+
+export function SermaoTela({ id, aba }: { id: string; aba: AbaId }) {
+  const t = useT();
+  const atual = SERMOES.findIndex((x) => x.id === id);
+  const s = SERMOES[atual];
+  const ant = SERMOES[atual - 1];
+  const prox = SERMOES[atual + 1];
+  const sp = placar(s.sp);
+  const cl = placar(s.cl);
+  const toque = useRef<{ x: number; y: number } | null>(null);
+
+  useEffect(() => {
+    const tecla = (e: KeyboardEvent) => {
+      if (e.altKey || e.ctrlKey || e.metaKey || e.defaultPrevented) return;
+      if (document.querySelector('[role="dialog"]')) return;
+      if (e.key === 'ArrowLeft' && ant) ir(`#/sermao/${ant.id}/${aba}`);
+      else if (e.key === 'ArrowRight' && prox) ir(`#/sermao/${prox.id}/${aba}`);
+      else if (e.key === 'Escape') ir('#/');
+      else if (/^[1-5]$/.test(e.key)) ir(`#/sermao/${s.id}/${ABAS[Number(e.key) - 1].id}`);
+      else return;
+      e.preventDefault();
+    };
+    window.addEventListener('keydown', tecla);
+    return () => window.removeEventListener('keydown', tecla);
+  }, [s, ant, prox, aba]);
+
+  const PAINEIS: Record<AbaId, ReactNode> = {
+    sintese: <Sintese s={s} />,
+    notas: <Notas s={s} />,
+    pastores: <Pastores s={s} />,
+    ias: <Ias s={s} />,
+    resumo: <Resumo s={s} />,
+  };
+
+  return (
+    <div
+      className="tela-sermao"
+      onTouchStart={(e) => (toque.current = { x: e.touches[0].clientX, y: e.touches[0].clientY })}
+      onTouchEnd={(e) => {
+        const ini = toque.current;
+        toque.current = null;
+        if (!ini) return;
+        const dx = e.changedTouches[0].clientX - ini.x;
+        const dy = e.changedTouches[0].clientY - ini.y;
+        if (Math.abs(dx) < 60 || Math.abs(dx) < Math.abs(dy) * 1.5) return;
+        if (dx < 0 && prox) ir(`#/sermao/${prox.id}/${aba}`);
+        if (dx > 0 && ant) ir(`#/sermao/${ant.id}/${aba}`);
+      }}
+    >
+      <Nav atual={atual} aba={aba} />
+      <main className="pagina sermao">
+        <header className="cab">
+          <p className="cab-texto">{s.texto}</p>
+          <h1 className="serif cab-nome">{s.nome}</h1>
+          <p className="cab-titulo">
+            <em>{s.titulo}</em>
+            {TITULO_DESCRITIVO.has(s.id) && <span className="descritivo"> (título descritivo)</span>}
+          </p>
+        </header>
+
+        <div className="aneis">
+          <Anel voz="sp" {...sp} />
+          <Anel voz="cl" {...cl} />
+        </div>
+
+        {sp.max === 55 && (
+          <p className="faixa">
+            Gravação começou ~5 min depois: Introdução e D.C. não gravados. Nota sobre 55.
+          </p>
+        )}
+
+        <div className="abas" role="tablist" aria-label="Abas do sermão">
+          {ABAS.map((a) => (
+            <button
+              key={a.id}
+              type="button"
+              role="tab"
+              id={`aba-${a.id}`}
+              aria-selected={a.id === aba}
+              aria-controls="painel"
+              tabIndex={a.id === aba ? 0 : -1}
+              className={`aba${a.id === aba ? ' atual' : ''}`}
+              onClick={() => ir(`#/sermao/${s.id}/${a.id}`)}
+            >
+              {a.nome}
+              {a.id === aba && <motion.span layoutId="sublinhado" className="sublinhado" transition={t(0.3)} />}
+            </button>
+          ))}
+        </div>
+
+        <AnimatePresence mode="wait" initial={false}>
+          <motion.section
+            key={aba}
+            id="painel"
+            role="tabpanel"
+            aria-labelledby={`aba-${aba}`}
+            data-aba={aba}
+            className="painel"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={t(0.2)}
+          >
+            {PAINEIS[aba]}
+          </motion.section>
+        </AnimatePresence>
+
+        <footer className="rodape-sermao">
+          {ant ? (
+            <button type="button" className="link" onClick={() => ir(`#/sermao/${ant.id}/${aba}`)}>
+              ‹ anterior · {ant.nome}
+            </button>
+          ) : (
+            <span />
+          )}
+          {prox ? (
+            <button type="button" className="link" onClick={() => ir(`#/sermao/${prox.id}/${aba}`)}>
+              {prox.nome} · próximo ›
+            </button>
+          ) : (
+            <span />
+          )}
+        </footer>
+      </main>
+    </div>
+  );
+}
